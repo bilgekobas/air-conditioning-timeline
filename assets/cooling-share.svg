@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" role="img" aria-labelledby="heading desc">
+<title id="heading">Cooling as a share of data centre electricity use</title><desc id="desc">About 7% in efficient hyperscale facilities and over 30% in less efficient enterprise facilities. Each strip represents 100% of that facility’s electricity consumption.</desc>
+<rect width="1000" height="530" fill="#f5f4f1"/>
+<g fill="#181715" font-family="Arial, sans-serif">
+<text x="50" y="72" font-size="35" font-weight="bold">How much electricity goes to cooling?</text>
+<g font-size="28"><text x="50" y="167">Efficient hyperscale data centres</text><text x="50" y="335">Less efficient enterprise data centres</text></g>
+<g text-anchor="end" font-size="42" font-weight="bold"><text x="950" y="167">≈ 7%</text><text x="950" y="335">&gt; 30%</text></g>
+<path stroke="#dbd9d4" stroke-width="58" d="M50 222h900M50 390h900"/>
+<path stroke="#e83820" stroke-width="58" d="M50 222h63M50 390h270"/>
+<path fill="#e83820" d="M320 361l24 29-24 29Z"/>
+<text font-size="22" x="50" y="485">Each bar represents the facility’s total electricity use.</text>
+<text font-size="22" x="950" y="485" text-anchor="end">IEA, 2025</text>
+</g></svg>
