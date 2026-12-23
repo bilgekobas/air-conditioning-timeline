@@ -68,3 +68,21 @@ header{gap:12px;height:auto;min-height:74px;padding-block:8px}
 .datum b{text-align:right;font:700 1.55em/1 Display}
 @media(max-width:950px){.evidence{margin-inline:6%}}
 @media(max-width:700px){.datum{font-size:.875rem;gap:.45rem;grid-template-columns:6.8em 1fr 4.2em}.evidence dl>div{display:block}.evidence dd{text-align:left;margin-top:.3rem}.evidence dd small{padding-left:.6rem}.evidence figcaption{font-size:.85rem}}
+
+.body .scholar{font:400 .9rem/1.6 Work,Arial,sans-serif;margin:1.55rem 0 0;color:#57554f}
+.body .scholar a,.return a{text-decoration:none;border-bottom:1px solid #ccc9c3}
+.scholar span{color:var(--red);margin:0 .2em}
+#bibliography,#bibliography li{scroll-margin-top:100px}
+#bibliography{margin:5rem 0 0;border-top:2px solid var(--red);padding-top:2.5rem}
+#bibliography h2{color:var(--red)}
+#bibliography>p{max-width:60ch;margin:1.4rem 0 3rem;line-height:1.55}
+#bibliography ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+#bibliography li{border-top:1px solid #d5d3d0;padding:1.35rem 0 1.65rem 1.35em;text-indent:-1.35em;font:1.11rem/1.47 Georgia,serif;overflow-wrap:anywhere}
+#bibliography li>span{font-weight:bold}
+#bibliography li:target{border-top-color:var(--red);background:#faf8f4}
+#bibliography li:target>span{color:var(--red)}
+#bibliography a{text-decoration-color:var(--red);text-decoration-thickness:1px}
+#bibliography .return{display:flex;gap:.45rem 1rem;flex-wrap:wrap;font:.85rem/1.5 Work,Arial,sans-serif;text-indent:0;margin-top:.7rem;color:#57554f}
+.return:before{content:'↖';color:var(--red)}
+@media(max-width:850px){#bibliography ol{display:block}#bibliography li{font-size:1.05rem}#bibliography h2{font-size:min(13vw,4.6rem)}}
+
