@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 722" width="960" height="722" font-family="Arial, sans-serif" fill="#201e1c" role="img" aria-label="Outdoor temperature compared with a 24 degree indoor target">
+<rect width="960" height="722" fill="white"/>
+<text x="4" y="40" text-anchor="start" font-size="36" fill="#201e1c" font-weight="700">One indoor target, nine climates</text>
+<text x="4" y="72" text-anchor="start" font-size="21" fill="#635e58" font-weight="400">Outdoor mean in the warmest three months, 1991–2020</text>
+<text x="202.0" y="130" text-anchor="middle" font-size="17" fill="#635e58" font-weight="400">16°</text>
+<path d="M202.0 142 L202.0 664" stroke="#e4dfd9" stroke-width="1"/>
+<text x="304.8" y="130" text-anchor="middle" font-size="17" fill="#635e58" font-weight="400">20°</text>
+<path d="M304.8 142 L304.8 664" stroke="#e4dfd9" stroke-width="1"/>
+<text x="407.6" y="130" text-anchor="middle" font-size="17" fill="#201e1c" font-weight="700">24 °C indoors</text>
+<path d="M407.6 142 L407.6 664" stroke="#201e1c" stroke-width="2"/>
+<text x="510.4" y="130" text-anchor="middle" font-size="17" fill="#635e58" font-weight="400">28°</text>
+<path d="M510.4 142 L510.4 664" stroke="#e4dfd9" stroke-width="1"/>
+<text x="613.2" y="130" text-anchor="middle" font-size="17" fill="#635e58" font-weight="400">32°</text>
+<path d="M613.2 142 L613.2 664" stroke="#e4dfd9" stroke-width="1"/>
+<text x="716.0" y="130" text-anchor="middle" font-size="17" fill="#635e58" font-weight="400">36°</text>
+<path d="M716.0 142 L716.0 664" stroke="#e4dfd9" stroke-width="1"/>
+<text x="4" y="130" text-anchor="start" font-size="15" fill="#635e58" font-weight="700">CITY</text>
+<text x="855" y="130" text-anchor="end" font-size="15" fill="#635e58" font-weight="700">OUTDOORS</text>
+<text x="952" y="130" text-anchor="end" font-size="15" fill="#635e58" font-weight="700">GAP</text>
+<path d="M2 142 L956 142" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="178" text-anchor="start" font-size="21" fill="#201e1c" font-weight="700">Dubai</text>
+<text x="855" y="178" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">35.3 °C</text>
+<text x="952" y="178" text-anchor="end" font-size="21" fill="#d53822" font-weight="700">+11.3°</text>
+<path d="M407.6 171 L698.01 171" stroke="#d53822" stroke-width="16"/>
+<path d="M2 200 L956 200" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="236" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">New Delhi</text>
+<text x="855" y="236" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">32.5 °C</text>
+<text x="952" y="236" text-anchor="end" font-size="21" fill="#d53822" font-weight="700">+8.5°</text>
+<path d="M407.6 229 L626.05 229" stroke="#d53822" stroke-width="16"/>
+<path d="M2 258 L956 258" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="294" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">Singapore</text>
+<text x="855" y="294" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">28.4 °C</text>
+<text x="952" y="294" text-anchor="end" font-size="21" fill="#d53822" font-weight="700">+4.4°</text>
+<path d="M407.6 287 L520.68 287" stroke="#d53822" stroke-width="16"/>
+<path d="M2 316 L956 316" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="352" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">Kuala Lumpur</text>
+<text x="855" y="352" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">28.3 °C</text>
+<text x="952" y="352" text-anchor="end" font-size="21" fill="#d53822" font-weight="700">+4.3°</text>
+<path d="M407.6 345 L518.11 345" stroke="#d53822" stroke-width="16"/>
+<path d="M2 374 L956 374" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="410" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">Athens</text>
+<text x="855" y="410" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">28.0 °C</text>
+<text x="952" y="410" text-anchor="end" font-size="21" fill="#d53822" font-weight="700">+4.0°</text>
+<path d="M407.6 403 L510.4 403" stroke="#d53822" stroke-width="16"/>
+<path d="M2 432 L956 432" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="468" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">Madrid</text>
+<text x="855" y="468" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">24.8 °C</text>
+<text x="952" y="468" text-anchor="end" font-size="21" fill="#d53822" font-weight="700">+0.8°</text>
+<path d="M407.6 461 L428.16 461" stroke="#d53822" stroke-width="16"/>
+<path d="M2 490 L956 490" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="526" text-anchor="start" font-size="21" fill="#201e1c" font-weight="700">Washington</text>
+<text x="855" y="526" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">24.0 °C</text>
+<text x="952" y="526" text-anchor="end" font-size="21" fill="#201e1c" font-weight="700">0.0°</text>
+<circle cx="407.6" cy="519" r="6"/>
+<path d="M2 548 L956 548" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="584" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">Berlin</text>
+<text x="855" y="584" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">18.6 °C</text>
+<text x="952" y="584" text-anchor="end" font-size="21" fill="#504596" font-weight="700">−5.4°</text>
+<path d="M407.6 577 L268.82 577" stroke="#504596" stroke-width="16"/>
+<path d="M2 606 L956 606" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="642" text-anchor="start" font-size="21" fill="#201e1c" font-weight="400">London</text>
+<text x="855" y="642" text-anchor="end" font-size="19" fill="#201e1c" font-weight="400">18.2 °C</text>
+<text x="952" y="642" text-anchor="end" font-size="21" fill="#504596" font-weight="700">−5.8°</text>
+<path d="M407.6 635 L258.54 635" stroke="#504596" stroke-width="16"/>
+<path d="M2 664 L956 664" stroke="#201e1c" stroke-width="1"/>
+<text x="4" y="706" text-anchor="start" font-size="18" fill="#635e58" font-weight="400">Gap = outdoor mean − 24 °C   ·   JMA climate normals</text>
+</svg>
