@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 797" width="400" height="797" font-family="Arial, sans-serif" fill="#201e1c" role="img" aria-label="Outdoor temperature compared with a 24 degree indoor target">
+<rect width="400" height="797" fill="white"/>
+<text x="4" y="31" text-anchor="start" font-size="23" fill="#201e1c" font-weight="700">One indoor target, nine climates</text>
+<text x="4" y="55" text-anchor="start" font-size="14" fill="#635e58" font-weight="400">Outdoor mean in the warmest three months, 1991–2020</text>
+<text x="15.0" y="93" text-anchor="middle" font-size="14" fill="#635e58" font-weight="400">16°</text>
+<path d="M15.0 105 L15.0 753" stroke="#e4dfd9" stroke-width="1"/>
+<text x="89.0" y="93" text-anchor="middle" font-size="14" fill="#635e58" font-weight="400">20°</text>
+<path d="M89.0 105 L89.0 753" stroke="#e4dfd9" stroke-width="1"/>
+<text x="163.0" y="93" text-anchor="middle" font-size="14" fill="#201e1c" font-weight="700">24 °C indoors</text>
+<path d="M163.0 105 L163.0 753" stroke="#201e1c" stroke-width="2"/>
+<text x="237.0" y="93" text-anchor="middle" font-size="14" fill="#635e58" font-weight="400">28°</text>
+<path d="M237.0 105 L237.0 753" stroke="#e4dfd9" stroke-width="1"/>
+<text x="311.0" y="93" text-anchor="middle" font-size="14" fill="#635e58" font-weight="400">32°</text>
+<path d="M311.0 105 L311.0 753" stroke="#e4dfd9" stroke-width="1"/>
+<text x="385.0" y="93" text-anchor="middle" font-size="14" fill="#635e58" font-weight="400">36°</text>
+<path d="M385.0 105 L385.0 753" stroke="#e4dfd9" stroke-width="1"/>
+<rect x="0" y="105" width="400" height="32" fill="white"/>
+<path d="M2 105 L396 105" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="129" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Dubai</text>
+<text x="271" y="129" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">35.3 °C outside</text>
+<text x="394" y="129" text-anchor="end" font-size="16" fill="#d53822" font-weight="700">Gap  +11.3°</text>
+<path d="M163.0 154 L372.05 154" stroke="#d53822" stroke-width="12"/>
+<rect x="0" y="177" width="400" height="32" fill="white"/>
+<path d="M2 177 L396 177" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="201" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">New Delhi</text>
+<text x="271" y="201" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">32.5 °C outside</text>
+<text x="394" y="201" text-anchor="end" font-size="16" fill="#d53822" font-weight="700">Gap  +8.5°</text>
+<path d="M163.0 226 L320.25 226" stroke="#d53822" stroke-width="12"/>
+<rect x="0" y="249" width="400" height="32" fill="white"/>
+<path d="M2 249 L396 249" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="273" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Singapore</text>
+<text x="271" y="273" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">28.4 °C outside</text>
+<text x="394" y="273" text-anchor="end" font-size="16" fill="#d53822" font-weight="700">Gap  +4.4°</text>
+<path d="M163.0 298 L244.4 298" stroke="#d53822" stroke-width="12"/>
+<rect x="0" y="321" width="400" height="32" fill="white"/>
+<path d="M2 321 L396 321" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="345" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Kuala Lumpur</text>
+<text x="271" y="345" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">28.3 °C outside</text>
+<text x="394" y="345" text-anchor="end" font-size="16" fill="#d53822" font-weight="700">Gap  +4.3°</text>
+<path d="M163.0 370 L242.55 370" stroke="#d53822" stroke-width="12"/>
+<rect x="0" y="393" width="400" height="32" fill="white"/>
+<path d="M2 393 L396 393" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="417" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Athens</text>
+<text x="271" y="417" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">28.0 °C outside</text>
+<text x="394" y="417" text-anchor="end" font-size="16" fill="#d53822" font-weight="700">Gap  +4.0°</text>
+<path d="M163.0 442 L237.0 442" stroke="#d53822" stroke-width="12"/>
+<rect x="0" y="465" width="400" height="32" fill="white"/>
+<path d="M2 465 L396 465" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="489" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Madrid</text>
+<text x="271" y="489" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">24.8 °C outside</text>
+<text x="394" y="489" text-anchor="end" font-size="16" fill="#d53822" font-weight="700">Gap  +0.8°</text>
+<path d="M163.0 514 L177.8 514" stroke="#d53822" stroke-width="12"/>
+<rect x="0" y="537" width="400" height="32" fill="white"/>
+<path d="M2 537 L396 537" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="561" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Washington</text>
+<text x="271" y="561" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">24.0 °C outside</text>
+<text x="394" y="561" text-anchor="end" font-size="16" fill="#201e1c" font-weight="700">Gap  0.0°</text>
+<circle cx="163.0" cy="586" r="6"/>
+<rect x="0" y="609" width="400" height="32" fill="white"/>
+<path d="M2 609 L396 609" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="633" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">Berlin</text>
+<text x="271" y="633" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">18.6 °C outside</text>
+<text x="394" y="633" text-anchor="end" font-size="16" fill="#504596" font-weight="700">Gap  −5.4°</text>
+<path d="M163.0 658 L63.1 658" stroke="#504596" stroke-width="12"/>
+<rect x="0" y="681" width="400" height="32" fill="white"/>
+<path d="M2 681 L396 681" stroke="#eae6e1" stroke-width="1"/>
+<text x="4" y="705" text-anchor="start" font-size="17" fill="#201e1c" font-weight="700">London</text>
+<text x="271" y="705" text-anchor="end" font-size="15" fill="#635e58" font-weight="400">18.2 °C outside</text>
+<text x="394" y="705" text-anchor="end" font-size="16" fill="#504596" font-weight="700">Gap  −5.8°</text>
+<path d="M163.0 730 L55.7 730" stroke="#504596" stroke-width="12"/>
+<path d="M2 753 L396 753" stroke="#201e1c" stroke-width="1"/>
+<text x="4" y="781" text-anchor="start" font-size="14" fill="#635e58" font-weight="400">Gap = outdoor mean − 24 °C   ·   JMA climate normals</text>
+</svg>
