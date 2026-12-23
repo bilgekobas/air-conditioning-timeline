@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="612" viewBox="0 0 920 612" role="img" aria-labelledby="tit desc">
+<title id="tit">Air supply at the Larkin offices</title><desc id="desc">Outside air descended from roof level, passed through filters and rose to the offices in a separate duct. Exhaust air had its own shaft. Refrigeration was added in 1909.</desc>
+<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#08716d"/></marker><marker id="out" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#98432f"/></marker></defs>
+<path fill="#f6f4ee" d="M0 0H920V612H0Z"/>
+<g font-family="Arial,sans-serif" fill="#222">
+<text x="35" y="46" font-size="26" font-weight="bold">Larkin offices   /   Buffalo</text><text x="880" y="45" text-anchor="end" font-size="19">Air paths · schematic</text>
+<g fill="none" stroke="#262626" stroke-width="3"><path d="M94 433V160M160 160H279V122H346V160H736V122M803 122V437H345M345 253H736M345 345H736M279 159V428M346 160V438M736 160V438"/><path d="M94 159V145M94 111V105H160V407" /></g>
+<g stroke="#08716d" stroke-width="5" fill="none" marker-end="url(#ar)"><path d="M36 129H127V390"/><path d="M127 399V481H311V158"/><path d="M312 205H436"/><path d="M312 297H436"/><path d="M312 389H436"/></g>
+<g stroke="#98432f" fill="none" stroke-width="5" marker-end="url(#out)"><path d="M640 205H766"/><path d="M640 297H766"/><path d="M640 389H766"/><path d="M772 409V79"/></g>
+<g font-size="22" text-anchor="middle"><text x="178" y="92" fill="#08716d">Roof intake</text><text x="531" y="213">Offices</text><text x="531" y="305">Offices</text><text x="531" y="397">Offices</text><text x="688" y="100" fill="#98432f">Exhaust</text><text x="380" y="101" fill="#08716d">Supply</text>
+<rect x="142" y="456" width="152" height="49" fill="#f6f4ee" stroke="#08716d" stroke-width="2"/><text x="218" y="489" fill="#08716d">Filtration</text></g>
+<path d="M34 535H884" stroke="#aaa"/><text x="35" y="581" font-size="24"><tspan font-weight="bold">1906</tspan>   Ventilated offices</text><text x="423" y="581" font-size="24"><tspan font-weight="bold">1909</tspan>   Refrigeration added</text></g></svg>
