@@ -4,7 +4,7 @@ Research and writing by Bilge Kobas.
 
 [Read the illustrated timeline](https://bilgekobas.github.io/air-conditioning-timeline/)
 
-Seven chapters trace how people have cooled rooms, buildings and cities from 1758 to the present. The 183 entries link to their sources. Captions give credits for the 108 illustrations.
+Seven chapters trace how people have cooled rooms, buildings and cities from 1758 to the present. The 242 entries link to their sources. The timeline includes 106 illustrated placements and nine additional charts, diagrams and comparisons with source notes.
 
 ## Site files
 
