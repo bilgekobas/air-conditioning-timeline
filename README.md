@@ -1,4 +1,4 @@
-# How did we get here? A history of air conditioning
+# A history of air conditioning
 
 Research and writing by Bilge Kobas.
 
