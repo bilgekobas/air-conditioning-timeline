@@ -57,10 +57,15 @@ body.readerOn{--rail:clamp(205px,17vw,265px)}
 #overviewView{max-width:1120px;padding:3rem 6% 6rem;margin:auto;box-sizing:content-box}
 #overviewView h1{font-size:clamp(3rem,6vw,6.6rem)}
 #overviewView>p{font:clamp(1.3rem,2.1vw,1.9rem)/1.35 Georgia,serif;margin:1.25rem 0 3rem;max-width:51ch}
-#overviewView section{padding:2rem 0 2.5rem;border-top:1px solid #ccc9c3;display:grid;grid-template-columns:30% 1fr;gap:6%}
+#overviewView section{padding:2rem 0 2.5rem;border-top:1px solid #ccc9c3;display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:6%;grid-template-rows:auto 1fr}
 #overviewView time{font:700 1.65rem/1 Display,Arial;color:var(--red)}
 #overviewView h2{font-size:clamp(1.9rem,3.2vw,3rem);margin:.65rem 0;line-height:1.04}
 #overviewView a{text-decoration:none}
+#overviewView a:hover,#overviewView a:focus-visible{text-decoration:underline}
+#overviewView figure{grid-area:1/1/3/2;align-self:start;margin:0}
+#overviewView img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
+#overviewView figcaption{font:.81rem/1.4 Work,Arial,sans-serif;padding-top:.6rem}
+#overviewView section>div{grid-column:2}
 #overviewView section p{font:1.13rem/1.53 Georgia,serif;max-width:60ch}
 #overviewView section p+p{margin-top:.7rem}
 #overviewView section div>a,#expand>div>a{display:inline-block;margin-top:1rem;font: .9rem Work,Arial;color:var(--red);text-decoration:none}
@@ -107,6 +112,8 @@ body.readerOn{--rail:clamp(205px,17vw,265px)}
 @media(max-width:760px){
  #overviewView{padding-top:1rem}
  #overviewView section{display:block;padding:1.4rem 0}
+ #overviewView figure{margin:0 0 1rem}
+ #overviewView img{max-height:245px}
  #overviewView section p{font-size:1.06rem}
  #overviewView h2{margin-bottom:1rem}
  #field{flex-direction:column}
@@ -164,16 +171,16 @@ main article .label h3{color:#181715}
 .partNo{font:700 clamp(1.7rem,2.5vw,2.8rem)/1 Display,sans-serif;letter-spacing:-.03em;color:var(--red)}
 .sequence p{grid-column:2;margin:1.15rem 0 0;font:italic clamp(1.15rem,1.58vw,1.46rem)/1.52 Georgia,serif;max-width:52ch}
 .partList{margin:2rem 0 0 30%;max-width:39rem}
-.partLink,#overviewView .partLink{display:flex;gap:1rem;font:1rem/1.35 Work,Arial,sans-serif;text-decoration:none;padding:.68em 0;border-bottom:1px solid #ddd8d3;margin:0}
+.partLink{display:flex;gap:1rem;font:1rem/1.35 Work,Arial,sans-serif;text-decoration:none;padding:.68em 0;border-bottom:1px solid #ddd8d3;margin:0}
 .partLink b{font:700 1.1em/1.16 Display,sans-serif;color:var(--red);min-width:2.2em}
 .readerGuide{margin-top:1.6rem;display:flex;align-items:baseline;gap:.45rem 1.25rem;flex-wrap:wrap;font:.85rem/1.42 Work,Arial,sans-serif}
 .readerGuide a{font:inherit;text-decoration:none;border-bottom:1px solid #aaa49b}
 .originals{margin-top:1.6rem}
 .datedRecord{border-top:1px solid #dedbd5;scroll-margin-top:var(--offset)}
-.datedRecord summary,.summaryParts summary{cursor:pointer;font: .94rem/1.4 Work,Arial,sans-serif;padding:.75rem 0}
-.datedRecord summary:hover,.summaryParts summary:hover,summary::marker{color:var(--red)}
+.datedRecord summary{cursor:pointer;font: .94rem/1.4 Work,Arial,sans-serif;padding:.75rem 0}
+.datedRecord summary:hover,summary::marker{color:var(--red)}
 .datedRecord p{font-size:1.04rem;line-height:1.55;margin-bottom:1rem}
-.summaryParts{margin-top:1rem;border-top:1px solid #dedbd5}
+
 .trail .choosePart{max-width:100%;width:100%}
 .readerGuide a:first-child{color:var(--red);border-color:currentColor;font-weight:bold}
 .partLink:hover,.trail a:hover{color:var(--red)}
@@ -190,7 +197,7 @@ main article .label h3{color:#181715}
 @media(max-width:740px){.sequence{display:block;margin:3.75rem 6% 2.5rem}.partNo{display:block;margin-bottom:.55rem}.partList{margin-left:0}.trail{padding-inline:6%;gap:6px}.trail a{font-size:.73rem}.trail select{font-size:.78rem;max-width:calc(100% - 74px)}.limits{font-size:.82rem}.chronoIntro p{margin-top:.8rem}}
 @media print{.readerGuide,.partList{display:none}}
 
-.readerOn .chapter .partList{margin-bottom:2em}.readerOn #overviewView .partLink{font-size:.96rem}
+.readerOn .chapter .partList{margin-bottom:2em}
 </style><main><section class="cover"><div class="title"><span>1758 — Today · By Bilge Kobas</span><h1>A history of<br/>air conditioning</h1></div><div class="opening">
 <figure><a aria-label="Open full size · The Metropolitan Theatre, Houston, 1935." class="view" href="assets/b-08-08_02.webp" rel="noopener" target="_blank"><img alt="The Metropolitan Theatre, Houston, 1935." height="682" loading="eager" src="assets/b-08-08_02.webp" style="--ratio:926/682" width="926"/></a><figcaption>The Metropolitan Theatre, Houston, 1935.<small><a href="https://www.chron.com/life/gray/article/Gray-Downtown-s-movie-palaces-just-a-memory-2420730.php" rel="noopener" target="_blank">Bob Bailey, Houston, 1935. Houston Chronicle files, Houston Metropolitan Research Center, Houston Public Library.</a></small></figcaption></figure>
 <div class="lede"><p>In Houston in 1935, the Metropolitan Theatre advertised <em>She Married Her Boss</em> on its marquee. Above the queue, the word COOL advertised the air conditioning inside.</p><p>A ticket bought a few hours of relief from the Texas heat. The Metropolitan barred Black moviegoers.</p><p>By the late 1950s, a US homebuyer could finance air conditioning through a mortgage. In 2026 New York City adopted a law that will require landlords to provide cooling in the rooms where eligible tenants sleep.</p></div></div></section>
@@ -609,15 +616,29 @@ overview.id='overviewView';net.id='networkView';overview.hidden=net.hidden=true;
 head.after(overview,net);
 overview.innerHTML='<h1>Summary</h1><p>Merchants sold ice by weight. Cinemas sold a few hours of relief from the heat. As architects designed buildings around mechanical cooling, access to a cool room came to depend on electricity networks, building standards and housing law.</p>';
 const chapterLeads=["On a summer day in nineteenth-century Calcutta, ice for a drink might have come from a pond in Massachusetts. Keeping that ice intact from harvest to sale took a chain of insulated stores, ships and workers.", "A fan could carry air from a cellar to the upper floors of a building. By adding sprays, filters and cooling coils along the way, engineers could also change the temperature, moisture content and cleanliness of the air that arrived upstairs.", "Paper gave a printer a precise test of humidity control. If the colours lined up, the sheet had held its size. In a room full of people, the same temperature could leave some occupants warm and others cold.", "A cinema ticket covered the length of a film. A family buying air conditioning took on years of electricity bills. Those bills depended on decisions about shade, windows and equipment made before the family moved in.", "In Austin, builders measured the electricity it took to cool one house through a Texas summer. In New York, the strain on the grid came from the number of people switching on fans and air conditioners in the same afternoon.", "In 1987 governments agreed to restrict the production of chemicals used in refrigerators and air conditioners. The agreement left building owners, manufacturers and technicians with equipment that would need to run for years after the phase-out deadlines.", "A building could earn a comfort credit on the strength of its design. In an occupied classroom, pupils could find the room too cool even when it met the standard. That gap became especially important when governments began writing temperatures into energy rules and housing law."];
+const summaryImages=[
+ ['archive-cal.webp','The Ice House, Calcutta, 1851. Frederick Fiebig, British Library.'],
+ ['carrierpatent.webp','Willis Carrier’s air washer, US patent 808,897, 1906. National Archives.'],
+ ['b-08-23-03.webp','The Rivoli Theatre advertises refrigeration, New York, 1925. Carrier Engineering Corporation.'],
+ ['ge.webp','A window unit cools the family living room. General Electric advertisement, 1956.'],
+ ['manhattan.webp','Upper Manhattan during the blackout of 17 August 1959. The New York Times, 18 August 1959.'],
+ ['heat.webp','Low ozone levels over Antarctica, 15 October 1987. NOAA-9.'],
+ ['wuhan-bamboo-bed.svg','A bronze sculpture recalls summer evenings on Wuhan’s bamboo beds. Chris Courtney, The birth of cool, fig. 2. CC BY 4.0.']
+];
 const groups=[];
 chapters.forEach((ch,i)=>{
  const block=document.createElement('section'),name=ch.querySelector('h2').textContent;
- block.innerHTML='<div><time>'+periods[i]+'</time><h2><a href="#'+ch.id+'">'+name+'</a></h2></div><div></div>';
+ block.innerHTML='<div><time>'+periods[i]+'</time><h2>'+name+'</h2></div><figure></figure><div></div>';
+ const [file,credit]=summaryImages[i],figure=block.querySelector('figure');
+ const photo=main.querySelector('img[src="assets/'+file+'"]').cloneNode(false);
+ photo.removeAttribute('style');
+ const caption=document.createElement('figcaption');caption.textContent=credit;
+ figure.append(photo,caption);
  for(const p of ch.querySelectorAll('p'))block.lastElementChild.append(p.cloneNode(true));
  const lead=ch.querySelector('p');lead.textContent=chapterLeads[i];
  for(const p of ch.querySelectorAll('p'))if(p!==lead)p.remove();
  const first=buckets[i][0];
- block.lastElementChild.insertAdjacentHTML('beforeend','<a href="#'+ch.id+'">Read chapter '+(i+1)+' →</a>');
+ block.lastElementChild.insertAdjacentHTML('beforeend','<a href="#'+ch.id+'" aria-label="Read the chapter · '+name+'">Read the chapter →</a>');
  groups.push({first,name});overview.append(block)
 });
 net.innerHTML=`<div id="netTools">
@@ -790,13 +811,7 @@ for(const [i,ch] of chapters.entries()){
   h.append(node('span','partNo',num),node('h2','',name),node('p','',lead));
   const opt=new Option(num+'   '+name,id);list.append(opt);
   leads.push(h);storyBuckets[i].push(h);
-  const recap=overview.querySelectorAll('section')[i].lastElementChild;
-  if(counter===1){
-   const parts=node('details','summaryParts');parts.append(node('summary','','Sections in this chapter'));recap.append(parts);
-  }
-  for(const parent of [m,recap.lastElementChild]){
-   const link=rootLink('#'+id,name);link.className='partLink';link.prepend(node('b','',num));parent.append(link);
-  }
+  const link=rootLink('#'+id,name);link.className='partLink';link.prepend(node('b','',num));m.append(link);
   for(const k of ids){
    const rec=merges[k], keys=rec?rec.ids:[k], orig=stories.get(k).a;
    const a=orig.cloneNode(true),label=a.querySelector('.label'),body=a.querySelector('.body');
