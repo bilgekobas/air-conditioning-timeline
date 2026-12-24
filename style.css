@@ -1,6 +1,6 @@
 @font-face{font-family:Display;src:url(assets/BarlowCondensed_700Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:Work;src:url(assets/ArchiveSans.ttf);font-display:swap}
-*{box-sizing:border-box}body{margin:0;color:#181715;background:#fff;--red:#e83820;font:1rem/1.5 Work,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:#181715;background:#fff;--red:#db301b;font:1rem/1.5 Work,Arial,sans-serif}
 header{height:74px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e3df;background:#fffe;position:sticky;top:0;z-index:3}
 header strong{font:700 1.65rem/1 Display;letter-spacing:-.02em}header a{white-space:nowrap;font-size:.92rem;text-decoration:none}a{color:inherit;text-underline-offset:.2em}a:hover{color:var(--red)}h1,h2,h3,p,figure{margin:0}img{width:100%;height:auto;display:block}main,footer{max-width:1450px;margin:auto}article,footer{scroll-margin-top:86px}
 .title{margin:clamp(3rem,5.5vw,6rem) 0 3vw 17%;padding-left:2.5%;border-left:1px solid #c9c4bb}
