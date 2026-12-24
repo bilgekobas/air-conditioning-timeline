@@ -159,20 +159,24 @@ main article .label h3{color:#181715}
 </style><style>.trail{border-top:1px solid #eeeae5;display:flex;align-items:center;gap:12px;padding:0 5vw;background:white;min-height:37px}
 .trail select{background:white;border:0;cursor:pointer;font:600 .85rem Work,Arial,sans-serif;max-width:70%;color:#292824;padding:5px 16px 5px 0;text-overflow:ellipsis}
 .trail a{margin-left:auto;font-size:.81rem;white-space:nowrap}
-.sequence,.chronoIntro{margin:5rem 11% 3.2rem;border-top:1px solid #292724;padding-top:1.15rem;display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:7%;align-items:start}
-.sequence h2,.chronoIntro h2{font-size:clamp(2.4rem,4vw,4.2rem);line-height:1;letter-spacing:-.025em;grid-column:2}
+.sequence{margin:5rem 11% 3.2rem;border-top:1px solid #292724;padding-top:1.15rem;display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:7%;align-items:start}
+.sequence h2{font-size:clamp(2.4rem,4vw,4.2rem);line-height:1;letter-spacing:-.025em;grid-column:2}
 .partNo{font:700 clamp(1.7rem,2.5vw,2.8rem)/1 Display,sans-serif;letter-spacing:-.03em;color:var(--red)}
-.sequence p,.chronoIntro p{grid-column:2;margin:1.15rem 0 0;font:italic clamp(1.15rem,1.58vw,1.46rem)/1.52 Georgia,serif;max-width:52ch}
-.chronoIntro{margin-top:3rem}.chronoIntro h2{grid-column:1}.chronoIntro p{grid-row:1;margin:0}
+.sequence p{grid-column:2;margin:1.15rem 0 0;font:italic clamp(1.15rem,1.58vw,1.46rem)/1.52 Georgia,serif;max-width:52ch}
 .partList{margin:2rem 0 0 30%;max-width:39rem}
 .partLink,#overviewView .partLink{display:flex;gap:1rem;font:1rem/1.35 Work,Arial,sans-serif;text-decoration:none;padding:.68em 0;border-bottom:1px solid #ddd8d3;margin:0}
 .partLink b{font:700 1.1em/1.16 Display,sans-serif;color:var(--red);min-width:2.2em}
-.readerGuide,.recordLinks{margin-top:1.6rem;display:flex;align-items:baseline;gap:.45rem 1.25rem;flex-wrap:wrap;font: .85rem/1.42 Work,Arial,sans-serif}
-.recordLinks{border-top:1px solid #dedbd5;padding-top:.8rem}
-.recordLinks span{color:#68635e}
-.body .recordLinks a,.readerGuide a{font:inherit;text-decoration:none;border-bottom:1px solid #aaa49b}
+.readerGuide{margin-top:1.6rem;display:flex;align-items:baseline;gap:.45rem 1.25rem;flex-wrap:wrap;font:.85rem/1.42 Work,Arial,sans-serif}
+.readerGuide a{font:inherit;text-decoration:none;border-bottom:1px solid #aaa49b}
+.originals{margin-top:1.6rem}
+.datedRecord{border-top:1px solid #dedbd5;scroll-margin-top:var(--offset)}
+.datedRecord summary,.summaryParts summary{cursor:pointer;font: .94rem/1.4 Work,Arial,sans-serif;padding:.75rem 0}
+.datedRecord summary:hover,.summaryParts summary:hover,summary::marker{color:var(--red)}
+.datedRecord p{font-size:1.04rem;line-height:1.55;margin-bottom:1rem}
+.summaryParts{margin-top:1rem;border-top:1px solid #dedbd5}
+.trail .choosePart{max-width:100%;width:100%}
 .readerGuide a:first-child{color:var(--red);border-color:currentColor;font-weight:bold}
-.recordLinks a:hover,.partLink:hover,.trail a:hover{color:var(--red)}
+.partLink:hover,.trail a:hover{color:var(--red)}
 .limits{border-collapse:collapse;font: .95rem/1.4 Work,Arial,sans-serif;margin:1.7rem 0;width:100%;text-align:left}
 .limits caption{text-align:left;margin-bottom:.65rem;font-weight:bold}
 .limits :is(td,th){border-bottom:1px solid #dcd7d0;padding:.77em .5em .77em 0;vertical-align:top}
@@ -182,9 +186,9 @@ main article .label h3{color:#181715}
 .isStory .sequence+article{margin-top:2rem}
 .isStory article.year-continues{margin-bottom:clamp(4rem,7vw,7rem)}
 .isStory .closingStory{border-top:2px solid var(--red);padding-top:4rem}
-@media(max-width:950px){.sequence,.chronoIntro{margin-inline:6%}}
-@media(max-width:740px){.sequence,.chronoIntro{display:block;margin:3.75rem 6% 2.5rem}.partNo{display:block;margin-bottom:.55rem}.partList{margin-left:0}.trail{padding-inline:6%;gap:6px}.trail a{font-size:.73rem}.trail select{font-size:.78rem;max-width:calc(100% - 74px)}.limits{font-size:.82rem}.chronoIntro p{margin-top:.8rem}.recordLinks{font-size:.8rem}}
-@media print{.recordLinks,.readerGuide,.partList{display:none}}
+@media(max-width:950px){.sequence{margin-inline:6%}}
+@media(max-width:740px){.sequence{display:block;margin:3.75rem 6% 2.5rem}.partNo{display:block;margin-bottom:.55rem}.partList{margin-left:0}.trail{padding-inline:6%;gap:6px}.trail a{font-size:.73rem}.trail select{font-size:.78rem;max-width:calc(100% - 74px)}.limits{font-size:.82rem}.chronoIntro p{margin-top:.8rem}}
+@media print{.readerGuide,.partList{display:none}}
 
 .readerOn .chapter .partList{margin-bottom:2em}.readerOn #overviewView .partLink{font-size:.96rem}
 </style><main><section class="cover"><div class="title"><span>1758 — Today · By Bilge Kobas</span><h1>A history of<br/>air conditioning</h1></div><div class="opening">
@@ -576,12 +580,7 @@ for(const [i,ch] of chapters.entries()){
 }
 rail.insertAdjacentHTML('beforeend','<a class="railHome" href="#sources">About &amp; Sources</a><label for="domainPick">Filter by domain</label><select id="domainPick"></select>');
 const pick=by('domainPick'),anchors=[...rail.querySelectorAll('a')];
-pick.add(new Option('All domains ('+articles.length+')',''));
-for(const [c,name] of Object.entries(domains)){
- const count=articles.filter(a=>stories.get(key(a)).tags.includes(c)).length;
- pick.add(new Option(c+' · '+name+' ('+count+')',c));
-}
-pick.onchange=()=>visit(pick.value?'#domain/'+pick.value:'#timeline');
+pick.onchange=()=>visit(pick.value?'#domain/'+pick.value:'#story');
 function drawer(open){
  toggle.setAttribute('aria-expanded',String(open));rail.classList.toggle('open',open)
 }
@@ -603,12 +602,12 @@ const captions={"e1": "Cooling by evaporation", "penang": "Uphill in Penang", "t
 const periods=["1758\u20131880s", "1893\u20131914", "1919\u20131940", "1941\u20131958", "1959\u20131986", "1987\u20131999", "2000\u2013Today"];
 const views=document.createElement('nav');
 views.id='views';views.setAttribute('aria-label','Reading view');
-views.innerHTML='<a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#network">Network</a>';
+views.innerHTML='<a href="#story">Story</a><a href="#summary">Summary</a><a href="#network">Network</a>';
 mast.insertBefore(views,mast.lastElementChild);
 const overview=document.createElement('section'),net=document.createElement('section');
 overview.id='overviewView';net.id='networkView';overview.hidden=net.hidden=true;
 head.after(overview,net);
-overview.innerHTML='<h1>How did we get here?</h1><p>A cinema once advertised cool air to sell tickets. In an office with sealed windows, cooling became part of what made the building usable. How did we build that dependence, and who can afford it?</p>';
+overview.innerHTML='<h1>Summary</h1><p>A cinema once advertised cool air to sell tickets. In an office with sealed windows, cooling became part of what made the building usable. How did we build that dependence, and who can afford it?</p>';
 const groups=[];
 chapters.forEach((ch,i)=>{
  const block=document.createElement('section'),name=ch.querySelector('h2').textContent;
@@ -750,15 +749,15 @@ panel.querySelector('button').onclick=()=>visit('#network');
 document.addEventListener('keydown',e=>{if(!net.hidden&&selected&&e.key==='Escape')visit('#network')});
 new ResizeObserver(()=>{if(!net.hidden){layout();if(selected)centre(points.get(selected));updateBar()}}).observe(pan);
 function switchView(route,code,reset){
- const summary=route==='overview',graph=route==='network',alt=graph||summary;
+ const summary=route==='summary'||route==='overview',graph=route==='network',alt=graph||summary;
  toggle.hidden=rail.hidden=stream.hidden=alt;
  net.hidden=!graph;overview.hidden=!summary;
  for(const [j,a] of [...views.children].entries()){
-  if(j===(graph?2:storyMode?0:1)&&route!=='sources')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  if(j===(graph?2:summary?1:0)&&route!=='sources')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
- trail.hidden=alt||!storyMode;if(!alt)return false;
+ trail.hidden=alt;if(!alt)return false;
  document.body.classList.add('readerOn');
- offset();document.title=(summary?'Overview':'Network')+' · '+home;
+ offset();document.title=(summary?'Summary':'Network')+' · '+home;
  if(graph)showNetwork(code,reset?null:history.state);
  if(reset)scrollTo(0,0);
  return true
@@ -772,12 +771,10 @@ const trail=node('div','trail'), part=node('select','choosePart');
 part.setAttribute('aria-label','Jump to a section of the story');
 trail.append(part);head.append(trail);
 const op=node('option','','Choose a section');op.value='';part.append(op);
-const indexButton=rootLink('#overview','Overview');trail.append(indexButton);
 const quick=node('div','readerGuide');
-quick.append(rootLink('#part-1-1','Start the story →'),rootLink('#overview','Browse chapters'));
+quick.append(rootLink('#part-1-1','Start the story →'),rootLink('#summary','Read the summary'));
 intro.querySelector('.lede').append(quick);
-const clock=node('section','chronoIntro');
-clock.innerHTML='<h2>Timeline</h2><p>138 records in order of their starting dates. Choose a domain to follow one subject across the seven chapters.</p>';
+const records=new Map();
 const storyBuckets=chapters.map(()=>[]), lookup=new Map(),menu=[];
 for(const [i,ch] of chapters.entries()){
  const m=node('nav','partList');m.setAttribute('aria-label',ch.querySelector('h2').textContent+' sections');
@@ -790,18 +787,28 @@ for(const [i,ch] of chapters.entries()){
   h.append(node('span','partNo',num),node('h2','',name),node('p','',lead));
   const opt=new Option(num+'   '+name,id);list.append(opt);
   leads.push(h);storyBuckets[i].push(h);
-  for(const parent of [m,overview.querySelectorAll('section')[i].lastElementChild]){
+  const recap=overview.querySelectorAll('section')[i].lastElementChild;
+  if(counter===1){
+   const parts=node('details','summaryParts');parts.append(node('summary','','Sections in this chapter'));recap.append(parts);
+  }
+  for(const parent of [m,recap.lastElementChild]){
    const link=rootLink('#'+id,name);link.className='partLink';link.prepend(node('b','',num));parent.append(link);
   }
   for(const k of ids){
    const rec=merges[k], keys=rec?rec.ids:[k], orig=stories.get(k).a;
    const a=orig.cloneNode(true),label=a.querySelector('.label'),body=a.querySelector('.body');
-   const sources=node('div','recordLinks');if(rec)sources.append(node('span','','Timeline records'));
+   const sources=node('div','originals');
    for(const v of keys){
     owner.set(v,k);
     const old=stories.get(v).a;
     for(const z of [old,...old.querySelectorAll('.old-anchor')])lookup.set(z.id,a);
-    if(rec)sources.append(rootLink('#timeline/'+v,year(old)+' · '+captions[v]));
+    if(rec){
+     const record=node('details','datedRecord');
+     record.id='record/'+v;
+     record.append(node('summary','',year(old)+' · '+captions[v]));
+     for(const p of old.querySelectorAll('.body>p'))record.append(p.cloneNode(true));
+     sources.append(record);records.set(v,record);
+    }
    }
    if(rec){
     a.setAttribute('aria-label',rec.date+' · '+rec.title);
@@ -833,71 +840,62 @@ for(const [i,ch] of chapters.entries()){
 const firstBiz=stories.get('biz').a.querySelectorAll('figure');
 const originalCab=firstBiz[1],historical=firstBiz[0],slot=document.createComment('photo');
 historical.replaceWith(slot);originalCab.replaceWith(historical);slot.replaceWith(originalCab);
-for(const a of articles)a.querySelector('h3 a').href='#timeline/'+key(a);
-for(const [k,item] of stories){
- const div=node('div','recordLinks');div.append(rootLink('#entry/'+k,'Read in Story →'),rootLink('#network/'+k,'Related in Network →'));item.a.querySelector('.body').append(div);
+const curated=[...reading.values()];
+function matches(a,c){return !c||!!a.querySelector('.tagrow a[href="#domain/'+c+'"]')}
+pick.add(new Option('All domains ('+curated.length+')',''));
+for(const [c,name] of Object.entries(domains)){
+ pick.add(new Option(c+' · '+name+' ('+curated.filter(a=>matches(a,c)).length+')',c));
 }
+document.body.classList.add('isStory');
+main.replaceChildren(intro,heading,...chapters.flatMap((ch,i)=>[ch,...storyBuckets[i]]));
 part.onchange=()=>{if(part.value)visit('#'+part.value)};
-let storyMode=null,currentPart=null;
+let currentPart=null;
 function trackPart(){
- if(!storyMode||stream.hidden)return;
+ if(stream.hidden||trail.hidden)return;
  let here=null;
  for(const lead of leads){if(lead.getBoundingClientRect().top>head.offsetHeight+55)break;here=lead}
  if(about.getBoundingClientRect().top<head.offsetHeight+50||intro.getBoundingClientRect().bottom>head.offsetHeight+30)here=null;
  if(here&&chapters.some(ch=>ch.compareDocumentPosition(here)&2&&ch.getBoundingClientRect().top<head.offsetHeight+55))here=null;
  if(here!==currentPart){currentPart=here;part.value=here?.id||''}
 }
-function mode(story){
- if(story===storyMode)return;
- storyMode=story;document.body.classList.toggle('isStory',story);
- trail.hidden=!story;pick.hidden=pick.previousElementSibling.hidden=story;
- quick.hidden=!story;anchors[0].textContent=story?'Introduction':'All dates';anchors[0].href=story?'#story':'#timeline';
- const frag=document.createDocumentFragment();frag.append(intro,heading);
- if(!story)frag.append(clock);
- for(const [i,ch] of chapters.entries()){
-  menu[i].hidden=!story;ch.hidden=false;frag.append(ch,...(story?storyBuckets[i]:buckets[i]));
- }
- main.replaceChildren(frag);
- active=-1;currentPart=null;part.value='';
-}
-
 function render(reset=true){
  let hash=location.hash.slice(1);try{hash=decodeURI(hash)}catch{}
  hash=({'setpoints':'entry/t119','entry/shade':'chapter-t121','entry/t76':'chapter-t121','entry/dakar':'chapter-t121','entry/hajj':'chapter-t95','entry/sarah':'chapter-t121','entry/eastgate':'entry/t82','network/eastgate':'network/t82','network/hajj':'network','network/sarah':'network'})[hash]||hash;
  const [route,code,num]=hash.split('/');
  drawer(false);
- mode(!['timeline','domain','page'].includes(route));
+ if(route==='timeline'||route==='overview'){
+  hash=route==='overview'?'summary':!code?'story':records.has(code)?'record/'+code:stories.has(code)?'entry/'+code:code;
+  history.replaceState(history.state,'','#'+hash);
+ }
  if(switchView(route,code,reset))return;
  const c=route==='domain'&&Object.hasOwn(domains,code)?code:'';
- let target=by(hash);
- if(storyMode&&lookup.has(hash))target=lookup.get(hash);
- if(route==='timeline'&&code)target=by('entry/'+code)||by(code);
- if(route==='timeline'&&!code)target=clock;
- if(route==='page')target=by(legacy[Number(code)-1]);
+ if(route==='page')hash=legacy[Number(code)-1]||'story';
+ let target=lookup.get(hash)||by(hash);
+ const record=target?.classList.contains('datedRecord');
+ if(record)target.open=true;
  if(route==='sources'&&Number(code)>1)target=refs[(Number(code)-1)*30];
  if(c&&num&&!Number(num))target=by(num);
  if(hash==='entry/t108')target=chapters[0];
- if(target?.closest('article'))target=target.closest('article');
+ if(!record&&target?.closest('article'))target=target.closest('article');
  if(target&&!stream.contains(target))target=null;
  document.body.classList.add('readerOn');
  pick.value=c;
- heading.hidden=!c;intro.hidden=!storyMode;clock.hidden=!!c;anchors[0].hidden=!!c;
- if(c)heading.innerHTML=mark(c)+domains[c]+'<a href="#timeline">Clear filter</a>';
- let prev;
- for(const [i,group] of buckets.entries()){
+ heading.hidden=!c;intro.hidden=anchors[0].hidden=trail.hidden=!!c;
+ if(c)heading.innerHTML=mark(c)+domains[c]+'<a href="#story">Clear filter</a>';
+ for(const [i,group] of storyBuckets.entries()){
   const ch=chapters[i],jump=anchors[i+1];
+  menu[i].hidden=!!c;
+  let section;
   for(const a of group){
-   a.hidden=!!c&&!stories.get(key(a)).tags.includes(c);
-   if(a.hidden)continue;
-   a.classList.toggle('repeat',!a.querySelector('.stamp')&&(!prev||year(prev)!==year(a)));
-   prev=a
+   if(a.classList.contains('sequence')){section=a;section.hidden=true;continue}
+   a.hidden=!matches(a,c);
+   if(!a.hidden)section.hidden=false;
   }
   ch.hidden=jump.hidden=!group.some(a=>!a.hidden);
-  jump.href=(c?'#domain/'+c+'/':storyMode?'#':'#timeline/')+ch.id;
+  jump.href=(c?'#domain/'+c+'/':'#')+ch.id;
  }
- if(c&&Number(num)>1)target=articles.filter(a=>!a.hidden)[(Number(num)-1)*7];
-
- document.title=(c?domains[c]+' · ':storyMode?'Story · ':'Timeline · ')+home;
+ if(c&&Number(num)>1)target=curated.filter(a=>!a.hidden)[(Number(num)-1)*7];
+ document.title=(c?domains[c]+' · ':'Story · ')+home;
  offset();
  if(reset){
   if(target&&!target.hidden){
