@@ -259,6 +259,65 @@ figure.cgFig{--lab:11em;--val:4em;max-width:780px;width:80%;margin:2.6rem auto 4
 .cgCI{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cgFig figcaption{max-width:none;margin-top:1em}
 @media(max-width:620px){figure.cgFig{width:88%;--lab:7.1em;--val:3.55em}.cgRow{min-height:3.6em}.cgRange b{width:7px;height:7px}.cgRange i{z-index:1;height:1px}.cgName{padding-right:5px}}
+</style><style>#overviewView{max-width:1510px;padding:2rem 4% 5rem;font:15px Work,Arial,sans-serif}
+#overviewView h1{font:700 clamp(38px,5vw,76px)/1 Display,sans-serif;color:#111;letter-spacing:-.025em;margin:0}
+#overviewView .sumTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#overviewView .sumGuide{font:14px/1.5 Work,Arial,sans-serif;max-width:none;margin:0 0 16px}
+#overviewView .sumChart{--labels:39%;margin-right:18px}
+#overviewView .sumChart section{display:block;padding:0 0 8px;border-top:1px solid #999;position:relative}
+#overviewView .sumChart h2{font:700 clamp(21px,2.1vw,30px)/1.1 Display,sans-serif;margin:0;padding:10px 0;position:relative}
+#overviewView .sumChart h2 a{background:white;padding-right:6px;color:black}
+#overviewView .sumChart b{font:700 19px/1 Display,sans-serif;flex:none;width:2.2em;display:inline-block}
+.sumChart .sumRow,.sumAxis{display:grid;grid-template-columns:var(--labels) minmax(0,1fr);align-items:center;position:relative}
+.sumRow{min-height:37px}
+#overviewView .sumName{display:flex;align-items:center;line-height:1.24;color:#111;padding:6px 16px 6px 0;gap:0}
+.sumName span{flex:1}
+.sumName em{font:12px Work,sans-serif;color:#555;margin-left:10px;white-space:nowrap}
+.sumAxis{height:34px;font-size:12px;font-variant-numeric:tabular-nums}
+.sumAxis div{position:relative;grid-column:2}
+.sumAxis span{position:absolute;transform:translate(-50%,-50%)}
+.sumGrid{position:absolute;inset:0 0 0 var(--labels);pointer-events:none}
+.sumGrid i{position:absolute;height:100%;border-left:1px solid #ddd}
+.sumTrack{position:relative;min-height:38px;align-self:stretch;cursor:pointer;touch-action:manipulation}
+.sumTrack i{position:absolute;top:50%;height:10px;background:#111;transform:translateY(-50%);pointer-events:none}
+.sumTrack button{position:absolute;top:50%;transform:translate(-50%,-50%);width:12px;height:20px;cursor:pointer;border:none;background:none;padding:0;display:grid;place-items:center}
+.sumTrack button:after{content:'';box-sizing:border-box;width:6px;height:14px;border:1px solid #111;background:white}
+.sumTrack button:is(:hover,:focus-visible,[aria-expanded=true]){z-index:2}
+.sumTrack button:is(:hover,:focus-visible,[aria-expanded=true]):after{outline:2px solid #111;height:17px}
+#sumCard{position:fixed;z-index:5000;background:white;box-shadow:0 5px 25px #0002;border:1px solid #111;width:min(338px,calc(100vw - 20px));padding:13px;box-sizing:border-box;max-height:62dvh;overflow:auto;color:#111;font:14px/1.35 Work,Arial,sans-serif}
+#sumCard[hidden]{display:none}
+#sumCard a{color:inherit;text-decoration:none;display:block}
+#sumCard a:hover{text-decoration:underline}
+#sumCard strong{font:700 23px/1.05 Display,Arial,sans-serif;display:block;margin:4px 30px 9px 0}
+#sumCard img{display:block;width:100%;object-fit:contain;max-height:min(28vh,215px);margin:7px auto}
+#sumCard button{font:inherit;border:0;background:white;color:#111;cursor:pointer;min-width:34px;height:34px;padding:0}
+#sumCard .sumClose{float:right;font-size:22px}
+#sumCard .sumBtns{display:flex;align-items:center;gap:5px;border-top:1px solid #ccc;padding-top:4px}
+#sumCard .sumBtns a{margin-right:auto;text-decoration:underline;text-underline-offset:3px}
+#sumCard .sumBtns button{font-size:20px}
+#overviewView details{border-top:1px solid #aaa;margin-top:24px;padding-top:14px}
+#overviewView details summary{cursor:pointer;font:700 25px Display,sans-serif}
+#overviewView details section{display:block;max-width:720px;margin:20px auto}
+#overviewView details section h2{font-size:32px}
+@media(max-width:1100px){.sumName em{display:none}#overviewView .sumName{font-size:13px}}
+@media(max-width:690px){
+#overviewView{padding:1.1rem 4% 3rem}
+#overviewView .sumChart{--labels:45%;margin-right:12px}
+#overviewView .sumChart b{width:1.8em;font-size:15px}
+#overviewView .sumName{font-size:12px;padding-right:7px}
+.sumRow{min-height:51px}
+.sumAxis{font-size:10px}
+.sumAxis span:nth-child(2n),.sumGrid i:nth-child(2n){display:none}
+#overviewView .sumGuide{font-size:13px}
+#sumCard button{min-width:40px;height:40px}
+}
+#overviewView .sumChart h2{max-width:none;width:auto;text-wrap:normal;letter-spacing:normal}
+#overviewView .sumChart h2 b{vertical-align:baseline}
+.sumTrack button:after{width:6px;height:11px}
+.sumTrack button:before{content:'';position:absolute;left:50%;width:1px;height:var(--stem,0);background:#111;top:var(--top,50%);z-index:-1}
+.sumTrack button{isolation:isolate;width:9px;height:14px}
+.sumTrack button:is(:hover,:focus-visible,[aria-expanded=true]):after{height:13px}
+@media(min-width:1000px){#overviewView .sumChart{--labels:37%}}
 </style><body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
 <style>
 #bibliography ol{list-style:none;padding-inline-start:0;margin:1.75rem 0 0}
@@ -1031,6 +1090,103 @@ for(const [c,name] of Object.entries(domains)){
 }
 document.body.classList.add('isStory');
 main.replaceChildren(intro,heading,...chapters.flatMap((ch,i)=>[ch,...storyBuckets[i]]));
+function buildChronology(){
+ const prose=node('details'), chart=node('div','sumChart'), top=node('div','sumTop');
+ prose.append(node('summary','','Chapter summaries'));
+ for(const block of overview.querySelectorAll('section')){block.querySelector('figure')?.remove();prose.append(block)}
+ top.append(node('h1','','1758–2026'),node('span','','8 chapters · 32 sections'));
+ const guide=node('p','sumGuide','Each black band spans the dates covered by a section, including gaps. Hover over a white mark or tap it to preview an entry. Select a section title to read it.');
+ overview.replaceChildren(top,guide,chart,prose);
+ const scale=y=>(y-1758)*100/268+'%',ticks=[1758,1800,1850,1900,1925,1950,1975,2000,2026];
+ function axis(){const box=node('div','sumAxis'),line=node('div');box.setAttribute('aria-hidden','true');box.append(line);chart.append(box);
+ for(const y of ticks){let label=node('span','',String(y));label.style.left=scale(y);line.append(label)}}
+ axis();
+ const card=node('div');card.id='sumCard';card.hidden=true;card.setAttribute('role','region');card.setAttribute('aria-label','Entry preview');document.body.append(card);
+ let active=null,locked=false,timer,frame;
+ function hide(){clearTimeout(timer);cancelAnimationFrame(frame);if(active)active.setAttribute('aria-expanded','false');active=null;locked=false;card.hidden=true;card.replaceChildren()}
+ function later(){if(!locked){clearTimeout(timer);timer=setTimeout(hide,260)}}
+ function position(){
+  if(!active)return;
+  let r=active.getBoundingClientRect(),h=card.offsetHeight,w=card.offsetWidth,below=innerHeight-r.bottom;
+  let y=below>=h+12||below>r.top?r.bottom+6:r.top-h-6;
+  card.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2))+'px';
+  card.style.top=Math.max(6,Math.min(innerHeight-h-6,y))+'px'
+ }
+ function preview(items,index,pin=false,move=false){
+  const {btn,a,title,date}=items[index];
+  clearTimeout(timer);
+  if(active===btn){locked=locked||pin;return}
+  if(active)active.setAttribute('aria-expanded','false');
+  active=btn;locked=pin;btn.setAttribute('aria-expanded','true');
+  const close=node('button','sumClose','×');close.setAttribute('aria-label','Close preview');close.onclick=hide;
+  const entry=rootLink('#'+a.id,'');entry.append(node('span','',date),node('strong','',title));
+  const img=a.querySelector('img');
+  if(img){const photo=img.cloneNode(false);photo.removeAttribute('style');photo.removeAttribute('width');photo.removeAttribute('height');photo.loading='eager';photo.onload=position;photo.onerror=()=>{photo.remove();position()};entry.append(photo)}
+  const controls=node('div','sumBtns');controls.append(rootLink('#'+a.id,'Read entry →'));
+  const prev=node('button','','←'),next=node('button','','→');
+  for(const [b,d] of [[prev,-1],[next,1]]){
+   b.setAttribute('aria-label',d===1?'Next entry':'Previous entry');
+   b.onclick=()=>preview(items,(index+d+items.length)%items.length,true,d)
+  }
+  controls.append(prev,node('span','',(index+1)+' / '+items.length),next);
+  card.replaceChildren(close,entry,controls);card.hidden=false;position();
+  if(move)(move===1?next:prev).focus({preventScroll:true})
+ }
+ document.addEventListener('focusin',e=>{if(active&&!card.contains(e.target)&&!e.target.closest('.sumTrack'))hide()});
+ card.onpointerenter=()=>clearTimeout(timer);card.onpointerleave=later;
+ card.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(hide,0)});
+ document.addEventListener('pointerdown',e=>{if(!card.contains(e.target)&&!e.target.closest('.sumTrack'))hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){let old=active;old.focus({preventScroll:true});hide()}});
+ window.addEventListener('scroll',()=>{if(active&&active===document.activeElement&&active.matches(':focus-visible'))position();else hide()},{passive:true});window.addEventListener('resize',position);
+ new MutationObserver(()=>{if(overview.hidden)hide()}).observe(overview,{attributes:true,attributeFilter:['hidden']});
+ for(const [i,ch] of chapters.entries()){
+  const block=node('section'),grid=node('div','sumGrid'),title=node('h2'),anchor=rootLink('#'+ch.id,'');
+  for(const y of ticks){const line=node('i');line.style.left=scale(y);grid.append(line)}
+  anchor.append(node('b','',String(i+1).padStart(2,'0')),ch.querySelector('h2').textContent);title.append(anchor);block.append(grid,title);chart.append(block);
+  let num=0;
+  for(const [,name,keys] of sequenceData.filter(row=>row[0]===i+1)){
+   const items=keys.map(k=>{
+    const a=reading.get(k),date=year(a),years=date.match(/\d{4}s?|present|today/gi)||['2026'];
+    const y=v=>parseInt(v)||2026,tail=years.at(-1);
+    return {a,date,title:a.querySelector('h3').textContent,start:y(years[0]),end:y(tail)+(tail.endsWith('s')?9:0)}
+   }).sort((a,b)=>a.start-b.start);
+   const from=items[0].start,to=Math.max(...items.map(d=>d.end));
+   const row=node('div','sumRow'),label=rootLink('#part-'+(i+1)+'-'+(++num),'');
+   label.className='sumName';label.append(node('b','',(i+1)+'.'+num),node('span','',name),node('em','',from+'–'+to));
+   const track=node('div','sumTrack'),band=node('i');band.style.left=scale(from);band.style.width=scale(1758+to-from);track.append(band);
+   row.append(label,track);block.append(row);
+   for(const [j,item] of items.entries()){
+    const btn=item.btn=node('button');btn.style.left=scale(item.start);btn.setAttribute('aria-label',item.date+' · '+item.title);btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sumCard');track.append(btn);
+    btn.onfocus=()=>{if(btn.matches(':focus-visible'))preview(items,j)};
+    btn.onblur=()=>{if(!card.contains(document.activeElement))later()};
+    btn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();visit('#'+item.a.id)}};
+    btn.onclick=e=>{e.stopPropagation();preview(items,j,true)};
+   }
+   function nearest(e){
+    let x=e.clientX,y=e.clientY,best=Infinity,p=0;
+    for(const [j,{btn}] of items.entries()){const r=btn.getBoundingClientRect(),dist=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2);if(dist<best){best=dist;p=j}}
+    return [p,best]
+   }
+   track.onpointermove=e=>{if(e.pointerType!=='mouse'||locked)return;let [j,dist]=nearest(e);if(dist<15)preview(items,j);else if(active&&!card.contains(e.relatedTarget))later()};
+   track.onpointerleave=later;
+   track.onclick=e=>{const [j]=nearest(e);preview(items,j,true)};
+   new ResizeObserver(()=>{
+    if(!track.offsetWidth)return;
+    const lanes=[];
+    for(const {start,btn} of items){
+     let x=track.offsetWidth*(start-1758)/268,level=lanes.findIndex(last=>x-last>=9);
+     if(level<0)level=lanes.length;
+     lanes[level]=x;const dy=(level%2?1:-1)*Math.ceil(level/2)*13;
+     btn.style.marginTop=dy+'px';btn.style.setProperty('--stem',Math.abs(dy)+'px');btn.style.setProperty('--top',dy>0?'calc(50% - '+dy+'px)':'50%');
+    }
+    track.style.minHeight=Math.max(38,Math.ceil((lanes.length-1)/2)*26+20)+'px'
+   }).observe(track)
+  }
+ }
+ axis()
+}
+buildChronology();
+
 function render(reset=true){
  let hash=location.hash.slice(1);try{hash=decodeURI(hash)}catch{}
  hash=({'part-7-6':'part-8-1','part-7-7':'part-8-2','part-7-8':'part-8-3','setpoints':'entry/t119','entry/shade':'chapter-t121','entry/t76':'chapter-t121','entry/dakar':'chapter-t121','entry/hajj':'chapter-t95','entry/sarah':'chapter-t121','entry/eastgate':'entry/t82','network/eastgate':'network/t82','network/hajj':'network','network/sarah':'network'})[hash]||hash;
