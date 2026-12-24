@@ -184,6 +184,76 @@ figcaption small a+a{display:inline-block;min-height:24px;line-height:24px}
  .title h1{font-size:11.5vw}
 }
 @media(max-width:359px){#readerHead #views a,#chapterToggle{font-size:.82rem}#readerHead header>a{font-size:.74rem}}
+</style><style>#netTools{gap:.65rem;padding:4px 3vw}
+#netTools select{width:auto;max-width:38vw;padding:0 6px;border-bottom:1px solid #c7c3be}
+#netTools #findEntry{width:24rem}
+#netTools #scale{margin-left:auto;display:flex}
+#netTools #scale button:nth-child(2),#netTools #mapReset{font:inherit;width:auto;min-width:44px}
+#netTools #mapReset{margin-left:1rem}
+[data-mode=junctions] #netTools #mapReset{margin-left:auto}
+#subjectKey{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:0 3vw 6px}
+#subjectKey button{background:white;border:0;border-bottom:2px solid transparent;padding:0;font: .84rem Work,Arial;cursor:pointer;min-height:36px;color:#262420}
+#subjectKey button:before{display:inline-block;content:'';background:var(--swatch);width:20px;height:4px;vertical-align:middle;margin-right:6px}
+#subjectKey button[aria-pressed=true]{border-bottom-color:var(--swatch);font-weight:bold}
+#pan{background:#fbfaf7;cursor:grab;user-select:none;min-height:0}
+#pan:active{cursor:grabbing}
+#plane{margin:0 auto}
+#ticks b{transform:none;color:var(--red);font-size:18px}
+#plane svg{stroke:#5f5a53;stroke-width:1.2}
+#plane path{opacity:.52}
+#networkView .point{display:flex;position:absolute;align-items:center;justify-content:center;text-align:center;transform:translate(-50%,-50%);background:#fbfaf7;border:0;box-shadow:none;padding:3px 6px;height:auto;width:max-content;max-width:158px;font:13px/1.14 Work,Arial;color:#191816;z-index:2;cursor:pointer}
+#networkView .point time{color:#5d5750;font:bold 14px/1 Display,Arial}
+#networkView .point.hub{background:#201f1d;color:white}
+#networkView .point.hub time{color:white}
+#networkView[data-mode=network] #plane{background:repeating-linear-gradient(90deg,#dedcd8 0 1px,#fbfaf7 1px 264px)}
+#networkView[data-mode=network] .point{max-width:235px;align-items:flex-start;text-align:left;width:204px;line-height:1.14;padding:4px 7px;font-size:14px}
+#networkView[data-mode=network] .point time{font:700 16px/1 Display,Arial;color:#191816}
+#networkView[data-mode=network] .point time:before{content:'';width:8px;height:8px;background:currentColor;display:inline-block;margin:0 7px 2px 0}
+#networkView .point small{font:12px/1.15 Work,Arial;color:#615b54;margin-top:3px}
+#networkView .tracing .point:not(.lit,.chosen,:hover,:focus-visible){color:#67635f;background:#fbfaf7}
+#networkView .tracing .point:not(.lit,.chosen,:hover,:focus-visible) time{color:#67635f}
+#networkView .point.lit{outline:1.5px solid var(--red)}
+#networkView .point:is(.chosen,:hover,:focus-visible){color:white;background:#211f1d;outline:2px solid var(--red);z-index:3}
+#networkView .point:is(.chosen,:hover,:focus-visible) :is(time,small){color:white}
+#networkView[data-mode=junctions] .point{width:auto;max-width:none;transform:translate(0,-50%);padding:3px 8px 3px 18px;font:14px/1.16 Work,Arial;min-height:44px;align-items:flex-start;text-align:left;background:transparent}
+#networkView[data-mode=junctions] .point.left{transform:translate(-100%,-50%);padding:3px 18px 3px 8px;text-align:right;align-items:flex-end}
+#networkView[data-mode=junctions] .point :is(time,span){background:#fbfaf7;box-shadow:0 0 0 2px #fbfaf7;color:#201f1d}
+#networkView[data-mode=junctions] .point time{color:#625d57;font-size:15px}
+#networkView[data-mode=junctions] .point i{position:absolute;top:50%;left:0;width:17px;height:17px;border-radius:50%;transform:translate(-50%,-50%);outline:1px solid #1e1e1e;box-shadow:0 0 0 3px #fbfaf7}
+#networkView[data-mode=junctions] .point i:after{content:'';position:absolute;inset:5px;border-radius:50%;background:#fbfaf7}
+#networkView[data-mode=junctions] .point.left i{left:100%}
+#networkView[data-mode=junctions] .point:is(.chosen,:hover,:focus-visible) :is(time,span){background:#211f1d;color:#fff;box-shadow:0 0 0 3px #211f1d}
+#networkView[data-mode=junctions] .point:is(.chosen,:hover){outline:0}
+#networkView[data-mode=junctions] .point.muted:not(:hover) :is(time,span){color:#706c66}
+#networkView .muted i{opacity:.25}
+#plane path.strand{opacity:1;stroke-width:3.5}
+#plane path.strand.faint{opacity:.1}
+#netNote{padding:7px 3vw;font-size:.81rem}
+@media(max-width:1250px){
+ #readerHead header{flex-wrap:wrap;gap:0 8px}
+ #readerHead #views{order:3;flex:0 0 100%;margin:0;justify-content:flex-start}
+ #readerHead header>a{margin-left:auto}
+}
+@media(max-width:800px){
+ #subjectKey{flex-wrap:nowrap;overflow-x:auto;gap:1rem}
+ #subjectKey button{white-space:nowrap;min-height:42px}
+ #netTools{gap:4px}
+ #netTools select{max-width:none;min-width:0;font-size:.85rem;padding:0;flex:1}
+ #netTools #mapReset{margin:0}
+ #netTools #scale button{width:38px;min-width:34px}
+ #netNote{font-size:.77rem}
+}
+@media(max-width:640px){
+ #readerHead #views{gap:0;justify-content:space-between}
+ #readerHead #views a{font-size:clamp(.735rem,3.35vw,.92rem)}
+ #readerHead #chapterToggle{font-size:.81rem;margin:0}
+ #readerHead header{gap:0 6px}
+ #readerHead header>a{font-size:.78rem}
+ #readerHead strong{font-size:clamp(.97rem,4.7vw,1.3rem)}
+ #readerHead header:has(#chapterToggle:not([hidden])) strong{max-width:42%}
+ #readerHead header:has(#chapterToggle:not([hidden])) strong a{line-height:1.04}
+ #networkView[data-mode=junctions] .point{font-size:13px}
+}
 </style><body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
 <style>
 #bibliography ol{list-style:none;padding-inline-start:0;margin:1.75rem 0 0}
@@ -646,7 +716,7 @@ const captions={"e1": "Cooling by evaporation", "penang": "Penang Hill", "t3": "
 const periods=["1758\u20131880s", "1893\u20131914", "1919\u20131940", "1941\u20131958", "1959\u20131986", "1987\u20131999", "2000\u2013Today"];
 const views=document.createElement('nav');
 views.id='views';views.setAttribute('aria-label','Reading view');
-views.innerHTML='<a href="#story">Story</a><a href="#summary">Summary</a><a href="#network">Network</a>';
+views.innerHTML='<a href="#story">Story</a><a href="#summary">Summary</a><a href="#network">Network</a><a href="#connections">Connections</a><a href="#junctions">Junctions</a>';
 mast.insertBefore(views,mast.lastElementChild);
 const overview=document.createElement('main'),net=document.createElement('main');
 overview.id='overviewView';net.id='networkView';overview.hidden=net.hidden=true;
@@ -685,104 +755,177 @@ chapters.forEach((ch,i)=>{
  block.lastElementChild.insertAdjacentHTML('beforeend','<a href="#'+ch.id+'" aria-label="Read the chapter · '+name+'">Read the chapter →</a>');
  groups.push({first,name});overview.append(block)
 });
-net.innerHTML=`<h1 class="visuallyHidden">Network of connected stories</h1><div id="netTools">
-<select aria-label="Jump to chapter"></select>
-<button type="button" aria-label="Earlier years">←</button>
-<input type="range" min="0" max="1000" value="0" aria-label="Move along timeline">
-<button type="button" aria-label="Later years">→</button>
-</div>
-<div id="field"><div id="pan" tabindex="0" role="region" aria-label="Horizontal timeline of connected stories">
+const mapNames={network:'Network',connections:'Connections',junctions:'Junctions'};
+const coord={"e1":[478,730,100,687],"penang":[1129,675,100,553],"t3":[276,803,100,755],"calcutta":[364,615,100,620],"perkins":[344,558,294,506],"t5":[714,874,294,671],"t6":[1139,924,294,872],"t14":[1269,1096,294,939],"t15":[95,825,294,738],"t8":[147,919,294,805],"punkah":[789,1053,294,1006],"t16":[1305,560,294,573],"t18":[1103,496,488,492],"t32":[638,812,488,759],"t26":[1155,618,488,601],"t28":[798,792,488,692],"e15":[583,45,488,181],"t31":[1201,1210,488,1024],"t33":[971,890,682,831],"t35":[283,729,682,630],"t34":[1174,810,682,697],"windows":[1975,830,682,764],"t43":[307,964,682,898],"t45":[1106,981,682,965],"t48":[798,681,682,563],"equal":[1438,1295,682,1052],"t50":[958,690,876,595],"t51":[1086,342,876,365],"t40":[365,427,876,439],"t47":[1032,1153,876,995],"t65":[1014,806,876,729],"recruits":[1109,1039,876,928],"t63":[961,204,876,287],"bombay":[958,747,876,662],"t57":[1493,660,1070,580],"fieldbuilding":[1333,654,1070,647],"globe":[1269,1039,1070,930],"t60":[1325,433,1070,377],"redlining":[1584,308,1070,310],"malayanrail":[1005,410,1070,511],"awali":[1165,438,1070,444],"e26a":[1598,723,1070,714],"t42":[150,1054,1070,863],"clothing":[1361,1181,1070,1006],"t74":[1645,402,1264,369],"t79":[1076,284,1264,302],"t84":[763,1111,1264,1016],"t71":[1906,968,1264,815],"tradepress":[1118,739,1264,704],"tropicaldesign":[1426,952,1264,882],"t107":[283,1152,1264,949],"admission":[985,568,1264,570],"kuwait":[1640,516,1264,503],"t69":[1278,735,1264,637],"aramco":[1263,262,1264,235],"t91":[1465,517,1264,436],"t64":[664,572,1458,576],"e36":[1655,838,1458,732],"t80":[1407,331,1458,305],"power":[561,1241,1458,1011],"t111":[147,978,1458,799],"t83":[543,1049,1458,911],"medallion":[1485,406,1458,372],"t109":[664,514,1458,509],"t96":[1266,981,1652,886],"t97":[1495,838,1652,752],"t52":[845,381,1652,377],"t116":[443,1125,1652,953],"t99":[1522,1181,1652,1020],"t100":[1598,780,1652,685],"rowland":[205,445,1652,444],"darwin":[1815,834,1652,819],"t101":[477,672,1652,618],"legion":[668,322,1652,301],"t103":[881,1237,1652,1087],"humphreys":[1682,1125,1846,1004],"t150":[942,498,1846,524],"t129":[1423,274,1846,189],"t105":[1429,1066,1846,937],"antarctica":[205,323,1846,390],"t89":[859,305,1846,323],"t121":[365,360,1846,457],"tobacco":[699,265,1846,256],"wuhan":[627,986,2040,802],"t131":[469,303,2040,395],"t126":[1805,375,2040,328],"philadelphia":[1818,519,2040,496],"t82":[1334,838,2040,735],"mumbai":[1810,576,2040,596],"t119":[1447,895,2040,869],"t127":[947,975,2040,936],"t152":[452,907,2234,745],"t90":[1607,895,2234,812],"schoolsjp":[1746,957,2234,879],"t135":[1645,459,2234,389],"t136":[1586,952,2234,946],"lake":[478,787,2234,678],"t133":[758,457,2234,477],"biz":[1192,1153,2234,1025],"t112":[1708,634,2234,544],"marina":[638,689,2234,611],"summer":[1041,1210,2428,1024],"imports":[504,548,2428,541],"t146":[787,947,2428,809],"mexico":[477,850,2428,742],"punggol":[1759,777,2428,675],"malaysiagbi":[1590,1068,2428,890],"indonesia":[1522,1238,2428,1091],"gb50785":[1429,1123,2428,957],"ahmedabad":[1868,647,2428,608],"t139":[1464,1009,2622,859],"t140":[525,379,2622,430],"t141":[467,989,2622,792],"medellin":[1174,867,2622,725],"pmoc":[685,400,2622,363],"delhi":[872,1173,2622,1127],"default":[1109,1096,2622,1060],"getcool":[1786,256,2622,282],"t142":[603,1139,2622,993],"barcelona":[1438,742,2622,656],"restaurant":[641,166,2622,215],"qatar":[949,1064,2622,926],"dubai":[825,555,2622,555],"oregon":[1247,319,2816,333],"parto":[1919,734,2816,802],"shopfront":[638,629,2816,668],"greenhousing":[1767,895,2816,869],"bc":[1744,317,2816,199],"cairopower":[721,1232,2816,1003],"telangana":[1759,719,2816,735],"t160":[825,612,2816,601],"mexicali":[1522,216,2816,132],"construction":[1247,376,2816,266],"go25":[1278,1267,2816,1070],"batik":[1118,1284,2816,1137],"torontoroom":[1465,575,2816,467],"right":[1263,496,2816,400],"t162":[1145,560,2816,534]};
+const bandYears=[1758,1834,1893,1906,1925,1934,1947,1956,1966,1978,1990,2000,2007,2016,2022,2027];
+const ink={T:'#007795',S:'#514aa0',A:'#1c8564',N:'#917100',E:'#b35910',P:'#db301b',R:'#922f78',H:'#304357',C:'#94694e'};
+const subjects=['Technology','Science','Architecture','Energy','Economy','Policy','Standards','Health','Society'];
+const lines=Object.keys(ink);
+net.innerHTML=`<h1 class="visuallyHidden"></h1><div id="netTools">
+<select id="findEntry" aria-label="Find an entry"></select>
+<select id="period" aria-label="Jump to period"></select>
+<div id="scale"><button aria-label="Zoom out">−</button><button aria-label="Fit map">Fit</button><button aria-label="Zoom in">+</button></div>
+<button id="mapReset">Reset</button></div>
+<div id="subjectKey" role="group" aria-label="Highlight a subject"></div>
+<div id="field"><div id="pan" tabindex="0" role="region">
 <div id="plane"><div id="ticks"></div><svg aria-hidden="true"></svg></div></div>
 <aside id="expand" hidden aria-label="Selected story"><button type="button" aria-label="Close story">×</button><div></div></aside></div>
-<div id="netNote">Select a story to follow its connections. Dates show start years or approximate periods. Year spacing increases in 1890 and 2000.</div>`;
-const pan=by('pan'),plane=by('plane'),ticks=by('ticks'),svg=plane.querySelector('svg'),panel=by('expand'),rangeBar=$('#netTools input'),sectionPicker=$('#netTools select');
+<div id="netNote"></div>`;
+const pan=by('pan'),plane=by('plane'),ticks=by('ticks'),svg=plane.querySelector('svg'),panel=by('expand'),finder=by('findEntry'),period=by('period'),legend=by('subjectKey');
 const points=new Map(),edges=[];
-const yearOf=a=>parseInt(start(a))||2026;
-const xAt=y=>20+(Math.min(y,1890)-1758)*5+Math.max(0,Math.min(y,2000)-1890)*61+Math.max(0,y-2000)*100;
-const end=xAt(2026)+212;
-const lanes=Array(9).fill(-300);
-const sorted=articles.slice().sort((a,b)=>yearOf(a)-yearOf(b));
-const rowOrder=[2,5,0,4,1,6,3,7,8];
-sorted.forEach((a,i)=>{
- const x=xAt(yearOf(a)),k=key(a);
- let lane=rowOrder.slice(i%7).concat(rowOrder.slice(0,i%7)).find(j=>lanes[j]+178<=x);
- if(lane===undefined){lane=lanes.length;rowOrder.push(lane)}
- lanes[lane]=x;
- const node=document.createElement('a');
- node.href='#network/'+k;node.className='point';node.style.left=x+'px';
-
- node.title=title(a);node.id='network/'+k;
- const small=document.createElement('time');small.textContent=year(a);
- node.append(small,' ',captions[k]);plane.append(node);
- points.set(k,{node,x,lane,a,k})
-});
-plane.style.width=end+'px';
-for(let y=1760;y<=2026;y+=y<1880?20:y===1880?10:y<2000?2:1){
- const tick=document.createElement('b');tick.textContent=y;tick.style.left=xAt(y)+'px';ticks.append(tick);
- const guide=document.createElement('i');guide.style.left=xAt(y)+'px';plane.append(guide);
+let selected='',mapMode='',subject='',zoom=1,wide=0,tall=0,lastWidth=0;
+const sorted=articles.slice().sort((a,b)=>(parseInt(start(a))||2026)-(parseInt(start(b))||2026));
+const rangeName=i=>bandYears[i]+'–'+(i===14?'Today':bandYears[i+1]-1);
+finder.add(new Option('Find an entry…',''));
+period.add(new Option('Jump to period',''));
+bandYears.slice(0,-1).forEach((v,i)=>period.add(new Option(rangeName(i),i)));
+for(const a of sorted){
+ const k=key(a),node=document.createElement('a'),pos=coord[k];
+ const band=Math.round((pos[2]-100)/194);
+ points.set(k,{k,a,node,pos,band,loc:a.querySelector('.label>span').textContent,tags:lines.filter(t=>stories.get(k).tags.includes(t))});
+ finder.add(new Option(year(a)+' · '+captions[k],k));
+ node.className='point';node.title=title(a);plane.append(node)
 }
-for(const [k,item] of stories){
- for(const v of item.links){
-  if(v<k)continue;
-  const path=document.createElementNS(svg.namespaceURI,'path');
-  svg.append(path);edges.push({from:points.get(k),to:points.get(v),path})
+const routePaths=lines.map((t,i)=>{
+ const b=document.createElement('button');b.textContent=subjects[i];b.title=domains[t];b.style.setProperty('--swatch',ink[t]);legend.append(b);
+ b.onclick=()=>{subject=subject===t?'':t;light(selected)};
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('stroke',ink[t]);path.classList.add('strand');svg.append(path);return path
+});
+for(const [k,item] of stories)for(const v of item.links)if(v>k){
+ const path=document.createElementNS(svg.namespaceURI,'path');svg.append(path);
+ edges.push({from:points.get(k),to:points.get(v),path})
+}
+function makeNodes(){
+ const j=mapMode==='junctions',b=mapMode==='network';
+ net.dataset.mode=mapMode;subject='';lastWidth=0;
+ legend.hidden=!j;period.hidden=!b&&!j;by('scale').hidden=j;
+ net.querySelector('h1').textContent=mapNames[mapMode];pan.setAttribute('aria-label',mapNames[mapMode]+' · 138 entries');
+ by('netNote').textContent=b?'Read left to right by starting period. Lines link related entries. Drag to move, or select an entry.':j?'Read down by start year. Lines meet at entries that share subjects. Select a subject to trace its path.':'Related entries sit close together. Black labels mark six or more direct links. Drag to move, or select an entry.';
+ ticks.replaceChildren();ticks.hidden=!b;
+ if(b)bandYears.slice(0,-1).forEach((v,i)=>{const t=document.createElement('b');t.textContent=rangeName(i);t.style.left=(i*264+22)+'px';ticks.append(t)});
+ for(const p of points.values()){
+  const {node,k,a,tags}=p;
+  node.id=mapMode+'/'+k;node.href='#'+node.id;node.className='point';node.title=title(a);node.removeAttribute('style');
+  const date=document.createElement('time'),name=document.createElement('span');
+  date.textContent=year(a);name.textContent=b?title(a):captions[k];
+  node.replaceChildren(date,name);
+  if(b){const loc=document.createElement('small');loc.textContent=p.loc;node.append(loc)}
+  if(!b&&!j&&stories.get(k).links.size>=6)node.classList.add('hub');
+  if(j){
+   const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');
+   dot.style.background='conic-gradient('+tags.map((t,i)=>ink[t]+' '+100*i/tags.length+'% '+100*(i+1)/tags.length+'%').join(',')+')';
+   node.append(dot);node.title=title(a)+' · '+tags.map(t=>domains[t]).join(', ');
+  }
  }
+ for(const e of edges)e.path.style.display=j?'none':'';
+ for(const path of routePaths)path.style.display=j?'':'none';
 }
 function layout(){
- const step=Math.max(55,Math.floor((pan.clientHeight-49)/lanes.length));
- plane.style.height=(step*lanes.length+49)+'px';
+ if(net.hidden||!mapMode)return;
+ const j=mapMode==='junctions',b=mapMode==='network',width=pan.clientWidth;
+ const narrow=width<700;
+ wide=j?width:b?3960:2070;
+ tall=j?points.size*56+44:b?1610:1340;
+ plane.style.width=wide+'px';plane.style.height=tall+'px';
+ if(j&&lastWidth===width)return;
+ lastWidth=width;
+ let i=0;
+ const tracks=lines.map(()=>[]);
  for(const p of points.values()){
-  p.y=43+step*(p.lane+0.5);p.node.style.top=(p.y-24)+'px'
- }
- for(const {from,to,path} of edges){
-  const [a,b]=from.x<=to.x?[from,to]:[to,from],dx=b.x-a.x;
-  let d;
-  if(dx>=178){
-   const bend=(dx-164)*.41,offset=a.y===b.y&&dx>320?(a.lane===0?40:-40):0;
-   d='M'+(a.x+164)+' '+a.y+' C'+(a.x+164+bend)+' '+(a.y+offset)+' '+(b.x-bend)+' '+(b.y+offset)+' '+b.x+' '+b.y;
+  const {node,pos,band,tags}=p;
+  if(j){
+   const m=tags.reduce((a,t)=>a+lines.indexOf(t),0)/tags.length;
+   const left=narrow||m<=4;
+   const span=narrow?Math.min(width*.285,155):Math.min(405,width*.33);
+   const cx=narrow?width-span-19:width/2-span/2;
+   p.x=Math.round(cx+m*span/8);p.y=46+i++*56;
+   node.classList.toggle('left',left);
+   node.style.width=Math.min(300,(left?p.x:width-p.x)-8)+'px';
+   node.style.left=p.x+'px';node.style.top=p.y+'px';
+   tags.forEach((t,k)=>tracks[lines.indexOf(t)].push([p.x+4*(k-(tags.length-1)/2),p.y]));
   }else{
-   const right=b.x+194;
-   d='M'+(a.x+164)+' '+a.y+' C'+right+' '+a.y+' '+right+' '+b.y+' '+(b.x+164)+' '+b.y;
+   p.x=b?band*264+132:pos[0];p.y=b?Math.round(pos[3]*1.23)+70:pos[1];
+   node.style.left=p.x+'px';node.style.top=p.y+'px'
   }
-  path.setAttribute('d',d)
  }
-}
-function updateBar(){
- const max=pan.scrollWidth-pan.clientWidth;
- rangeBar.value=1000*pan.scrollLeft/max;
- const left=selected?points.get(selected).x:pan.scrollLeft+40;
- let idx=groups.findLastIndex(g=>points.get(key(g.first)).x<=left);
- sectionPicker.selectedIndex=Math.max(0,idx);
- rangeBar.setAttribute('aria-valuetext',start([...points.values()].find(p=>p.x>=pan.scrollLeft)?.a||articles.at(-1)));
- $('#netTools button').disabled=pan.scrollLeft<1;$('#netTools button:last-child').disabled=pan.scrollLeft>=max-1;
+ if(b){
+  const ends=new Map(),heights=new Map();
+  for(const p of points.values())heights.set(p,p.node.offsetHeight);
+  for(const p of points.values()){
+   const top=ends.get(p.band)??(58+(p.band*37)%85);
+   p.y=top+heights.get(p)/2;
+   ends.set(p.band,top+heights.get(p)+28);
+   p.node.style.top=p.y+'px'
+  }
+  tall=Math.ceil(Math.max(...ends.values())+24);
+  plane.style.height=tall+'px'
+ }
+ if(j){
+  tracks.forEach((stops,i)=>{
+   let d='M'+stops[0].join(' ');
+   for(let q=1;q<stops.length;q++){
+    const [x,y]=stops[q-1],[u,v]=stops[q],m=(y+v)/2;
+    d+=' C'+x+' '+m+' '+u+' '+m+' '+u+' '+v
+   }
+   routePaths[i].setAttribute('d',d)
+  })
+ }else for(const {from:a,to:c,path} of edges){
+  const cmd=b&&a.x===c.x?' Q'+(a.x+248)+' '+(a.y+c.y)/2+' ':' L';
+  path.setAttribute('d','M'+a.x+' '+a.y+cmd+c.x+' '+c.y)
+ }
 }
 function centre(p){
- pan.scrollLeft=p.x-(pan.clientWidth-164)/2;pan.scrollTop=p.y-pan.clientHeight/2-18;updateBar()
+ pan.scrollLeft=mapMode==='junctions'?0:p.x*zoom-pan.clientWidth/2;
+ pan.scrollTop=p.y*zoom-pan.clientHeight/2-12;
 }
-for(const [j,g] of groups.entries())sectionPicker.add(new Option((j+1)+' · '+g.name,j));
-sectionPicker.onchange=()=>{const p=points.get(key(groups[sectionPicker.selectedIndex].first));if(selected)visit('#network');pan.scrollLeft=p.x-18;pan.scrollTop=0;updateBar()};
-rangeBar.oninput=()=>pan.scrollLeft=rangeBar.value*(pan.scrollWidth-pan.clientWidth)/1000;
-pan.onscroll=updateBar;
-all('#netTools button').forEach((btn,i)=>btn.onclick=()=>pan.scrollLeft+=(i?1:-1)*pan.clientWidth*.78);
-let selected='';
+function scaleTo(z,x=(pan.scrollLeft+pan.clientWidth/2)/zoom,y=(pan.scrollTop+pan.clientHeight/2)/zoom){
+ zoom=Math.min(2.4,Math.max(.06,z));plane.style.zoom=zoom;
+ pan.scrollLeft=x*zoom-pan.clientWidth/2;pan.scrollTop=y*zoom-pan.clientHeight/2;
+}
+function fitScale(){return Math.min(pan.clientWidth/wide,pan.clientHeight/tall)}
+function resetMap(){
+ subject='';period.value='';light('');
+ if(mapMode==='junctions')scaleTo(1,0,0);
+ else if(mapMode==='connections')scaleTo(Math.max(pan.clientWidth<700?.94:.65,fitScale()),wide/2,tall/2);
+ else scaleTo(pan.clientWidth<700?.93:.88,0,0);
+}
+by('scale').onclick=e=>{let i=[...e.currentTarget.children].indexOf(e.target);if(i===1)scaleTo(fitScale(),0,0);else if(i>=0)scaleTo(zoom*(i===0?1/1.28:1.28))};
+by('mapReset').onclick=()=>{if(selected)visit('#'+mapMode);resetMap()};
+finder.onchange=()=>{subject='';visit('#'+mapMode+(finder.value?'/'+finder.value:''))};
+period.onchange=()=>{const v=period.value;if(v==='')return;if(selected)visit('#'+mapMode);const dest=[...points.values()].find(p=>p.band===+v);if(zoom<.6)scaleTo(.9);centre(dest);period.value=''};
+let drag=null,moved=false;
+pan.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){moved=false;drag=[e.clientX,e.clientY,pan.scrollLeft,pan.scrollTop]}};
+window.addEventListener('pointermove',e=>{if(!drag)return;const dx=drag[0]-e.clientX,dy=drag[1]-e.clientY;if(Math.hypot(dx,dy)>5){moved=true;pan.scrollLeft=drag[2]+dx;pan.scrollTop=drag[3]+dy}});
+window.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0)});
+pan.ondragstart=e=>e.preventDefault();
+pan.addEventListener('click',e=>{if(moved)e.preventDefault()},true);
 function light(k){
- const linked=stories.get(k)?.links;
- plane.classList.toggle('tracing',!!k);
+ const linked=stories.get(k)?.links,j=mapMode==='junctions';
+ plane.classList.toggle('tracing',!!k&&!j);
  for(const p of points.values()){
-  p.node.classList.toggle('lit',!!linked?.has(p.k));
-  p.node.classList.toggle('chosen',p.k===k)
+  p.node.classList.toggle('lit',!j&&!!linked?.has(p.k));
+  p.node.classList.toggle('chosen',p.k===k);
+  p.node.classList.toggle('muted',!!subject&&!p.tags.includes(subject)&&k!==p.k);
  }
  for(const {from,to,path} of edges){
   const active=k===from.k||k===to.k;path.classList.toggle('lit',active);
   if(active)svg.append(path)
  }
+ routePaths.forEach((path,i)=>{
+  const t=lines[i];path.classList.toggle('faint',subject?t!==subject:!!k&&!points.get(k).tags.includes(t));
+  legend.children[i].setAttribute('aria-pressed',String(subject===t))
+ })
 }
-plane.onpointerover=e=>{const el=e.target.closest('.point');if(!selected&&el&&e.pointerType==='mouse')light(el.hash.split('/')[1])};
+plane.onpointerover=e=>{const el=e.target.closest('.point');if(!drag&&!selected&&el&&e.pointerType==='mouse')light(el.hash.split('/')[1])};
 plane.onpointerout=e=>{if(!selected&&e.target.closest('.point')&&!e.target.closest('.point').contains(e.relatedTarget))light('')};
-function showNetwork(k,state){
+function showNetwork(k,state,mode){
+ const switching=mode!==mapMode;
+ if(switching){mapMode=mode;makeNodes();zoom=1;plane.style.zoom=1}
+
  k={"t2": "t43", "t11": "t8", "e5": "t57", "t20": "t32", "t37": "t28", "t67": "t48", "t59": "t60", "t72": "t60", "bedford": "t99", "t110": "t80", "t92": "t52", "t88": "t100", "t148": "t82", "work": "t127", "carehome": "t135", "rwanda": "imports", "service": "pmoc", "t149": "t141", "t76": "t71", "shade": "t71", "dakar": "t71", "manilamed": "t14", "london": "t146"}[k]||k;
  selected=stories.has(k)?k:'';
  panel.hidden=!selected;
+ finder.value=selected;period.value='';
  const item=stories.get(selected);
  light(selected);
  if(item){
@@ -797,7 +940,7 @@ function showNetwork(k,state){
   detail.append(label,h,tags);
   const links=document.createElement('div');links.className='follow';
   for(const p of points.values())if(item.links.has(p.k)){
-   const link=document.createElement('a');link.href='#network/'+p.k;
+   const link=document.createElement('a');link.href='#'+mapMode+'/'+p.k;
    link.textContent=year(p.a)+' · '+captions[p.k];links.append(link)
   }
   const copy=[...a.querySelectorAll('.body>p')];
@@ -809,27 +952,29 @@ function showNetwork(k,state){
   panel.scrollTop=0
  }
  layout();
+ if(switching)resetMap();
+ if(state?.scale&&mapMode!=='junctions')scaleTo(state.scale);
+ light(selected);
  if(state?.x!=null){pan.scrollLeft=state.x;pan.scrollTop=state.y;panel.scrollTop=state.detail}
- else if(item)centre(points.get(selected));
- updateBar()
+ else if(item){if(zoom<.78)scaleTo(.93);centre(points.get(selected))}
 }
-panel.querySelector('button').onclick=()=>visit('#network');
-document.addEventListener('keydown',e=>{if(!net.hidden&&selected&&e.key==='Escape')visit('#network')});
-new ResizeObserver(()=>{if(!net.hidden){layout();if(selected)centre(points.get(selected));updateBar()}}).observe(pan);
+panel.querySelector('button').onclick=()=>visit('#'+mapMode);
+document.addEventListener('keydown',e=>{if(!net.hidden&&selected&&e.key==='Escape')visit('#'+mapMode)});
+new ResizeObserver(()=>{if(!net.hidden){layout();if(selected)centre(points.get(selected))}}).observe(pan);
 function switchView(route,code,reset){
- const summary=route==='summary'||route==='overview',graph=route==='network',alt=graph||summary;
+ const summary=route==='summary'||route==='overview',graph=Object.hasOwn(mapNames,route),alt=graph||summary;
  toggle.hidden=rail.hidden=stream.hidden=alt;
  net.hidden=!graph;overview.hidden=!summary;
  for(const view of [main,overview,net])view.tabIndex=-1;
  skip.href=graph?'#networkView':summary?'#overviewView':'#reading';
  for(const [j,a] of [...views.children].entries()){
-  if(j===(graph?2:summary?1:0)&&route!=='sources')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  if(a.hash===(graph?'#'+route:summary?'#summary':'#story')&&route!=='sources')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
 if(!alt)return false;
  document.body.classList.add('readerOn');
- offset();document.title=(summary?'Summary':'Network')+' · '+home;
+ offset();document.title=(summary?'Summary':mapNames[route])+' · '+home;
  if(graph){
-  const was=selected;showNetwork(code,reset?null:history.state);
+  const was=route===mapMode?selected:null;showNetwork(code,reset?null:history.state,route);
   if(reset&&selected){const h=panel.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
   else if(reset&&was)points.get(was).node.focus({preventScroll:true});
  }
@@ -837,7 +982,9 @@ if(!alt)return false;
  return true
 }
 
-views.append(toggle);
+const smallMenu=matchMedia('(max-width:640px)');
+function placeToggle(){(smallMenu.matches?mast:views).append(toggle)}
+placeToggle();smallMenu.addEventListener('change',placeToggle);
 const sequenceData=[[1, "Ice for sale", ["e1", "t3", "calcutta", "t8"], "Long before ships carried ice across the tropics, a laboratory experiment showed how to freeze water in a warm room. For ice merchants the difficulty lay in keeping it frozen for months at a time."], [1, "Ice made on site", ["perkins", "t5", "t15", "t16"], "A ship carrying meat across the Atlantic needed refrigeration throughout the voyage. A hospital in Florida needed a steady supply of ice through the fever season. Both had reasons to invest in a machine that could produce cold on site."], [1, "The labour of ventilation", ["t6", "penang", "t14", "punkah"], "Cooling a room also meant moving air through it. In London, members of Parliament argued over the ducts beneath their seats. In southern India, a worker on the verandah pulled a rope to move a fan indoors."], [2, "Measuring heat and moisture", ["t18", "t32", "t31", "t33"], "Ice merchants weighed what they sold. Refrigeration engineers measured how quickly a machine removed heat. Printers and textile manufacturers also needed to control the amount of water in the air."], [2, "Air supply and the floor plan", ["t26", "e15", "t34", "windows"], "Fans and ducts gave architects more freedom to place rooms far from an outside wall. In Belfast that meant fitting more wards onto a hospital site. In Buffalo it meant keeping factory smoke out of an office."], [2, "The cost of electric cooling", ["t35", "t43"], "Electricity could run a pump serving an entire subway platform or a compressor small enough to sit on an icebox. The railway had to justify the cost at every station. At home the electric refrigerator replaced a regular delivery of ice."], [3, "Measuring comfort and heat tolerance", ["t45", "globe", "recruits"], "In an office, researchers studied which conditions people found comfortable. In South African mines, companies tested how much heat recruits could tolerate during a shift."], [3, "The price of admission", ["t48", "t47", "t50", "t65", "bombay", "malayanrail"], "Department stores offered relief from summer heat to anyone who came in to browse. Cinemas advertised it with the film. On Malayan railways, a passenger needed a first-class ticket to ride in an air-conditioned carriage."], [3, "Cooling one room at a time", ["t51", "t40", "t63", "t42"], "A cinema owner could divide the cost of a cooling plant among thousands of ticket buyers. For a household, the prospect of cooling a single bedroom made the size and price of the smallest machine especially important."], [3, "Building without open windows", ["t57", "fieldbuilding", "e26a"], "Mechanical cooling allowed architects to experiment with opposite extremes. In Chicago a model house had walls of glass. In Massachusetts a factory had no windows at all. Both designs depended on machinery to keep the interior habitable in summer."], [3, "Housing, race and exposure to heat", ["redlining", "awali"], "In the United States, racial discrimination shaped the grades assigned to neighbourhoods on lending maps. In Bahrain, an oil company used staff classifications to allocate cooled housing. Each system left a different kind of evidence about exposure to heat."], [4, "Clothing, climate and design", ["clothing", "t71", "e36"], "Engineers could measure how much heat a suit retained. Translating that measurement into advice for architects required assumptions about what people wore, the work they did and the climate they lived in."], [4, "Financing the air-conditioned home", ["t74", "t79", "t84", "t91", "t107"], "In the United States, a family buying a new house could spread the cost of central cooling over a mortgage. Suppliers offered instalment plans to families adding equipment to an existing house. Neither price told a family what it would cost to run the equipment through a summer."], [4, "Façades, setbacks and shopping malls", ["kuwait", "tradepress", "t69", "t64"], "The layout of a building helped determine its future electricity bills. In Kuwait, planning rules exposed more walls to the sun. In New York, fixed glass façades committed office owners to supplying air mechanically."], [4, "Admission and rent", ["admission", "aramco"], "Shopping centres drew customers into air-conditioned interiors. Elsewhere, a cinema’s admissions policy or the terms of a worker’s housing contract decided who could use the cooling on offer."], [5, "The summer electricity peak", ["power", "t83", "t116", "t101"], "Air conditioners in different buildings often ran at the same hour. As manufacturers and utilities promoted home cooling, electricity suppliers had to plan for thousands of households drawing power at once."], [5, "Buildings designed around machinery", ["t111", "t97", "darwin", "t89", "t109"], "Cooling equipment began to shape buildings before construction started. Computer manufacturers specified the conditions their machines needed. In schools and housing, choices about windows determined how much occupants would depend on fans and compressors."], [5, "From comfort votes to standards", ["t96", "t99", "humphreys", "t105"], "An engineer could calculate a group’s likely response to a proposed room. Researchers in occupied buildings could also compare what people found comfortable across seasons. These methods led to different ways of specifying indoor temperatures."], [5, "Energy limits and household bills", ["t100", "t103", "t129"], "During the 1970s energy crisis, US officials regulated the performance of new buildings and limited cooling in existing ones. In the following decade Congress began counting summer cooling bills when allocating energy assistance."], [5, "Refrigerant leaks and airborne droplets", ["t52", "legion", "rowland"], "A cooling tower can release tiny droplets of water into a street. Refrigerant leaking from a pipe can travel as far as the stratosphere. Investigators traced outbreaks of pneumonia to contaminated droplets and the loss of stratospheric ozone to chlorine released by refrigerants."], [6, "Replacing a generation of refrigerants", ["t121", "t131"], "The Montreal Protocol set a timetable for ending production of major ozone-depleting chemicals. Cars and buildings already in use would need servicing for years. Technicians had to handle old and new refrigerants side by side."], [6, "Heat warnings and access to a cool room", ["wuhan", "t126"], "As more Wuhan families slept indoors, neighbours who had shared the same pavement at night faced very different conditions at home. In Chicago, researchers found that access to transport also mattered during a heatwave."], [6, "Fresh air at work and at home", ["tobacco", "t82", "mumbai"], "Ventilation standards specified how much outdoor air to supply. The layout of a building determined how that air reached people. In Mumbai, a window facing a nearby wall admitted little breeze even when fully open."], [6, "Design targets and working conditions", ["t119", "t127"], "A certificate could document the standard an architect followed. Finding out how people felt or worked in the completed building required surveys of occupants or measurements on the factory floor."], [7, "Comfort in occupied rooms", ["t90", "schoolsjp", "t136", "gb50785", "delhi"], "A Japanese classroom met the prescribed comfort criteria, yet pupils often felt cool. Studies in offices across several climates showed that the temperatures people accepted also depended on the weather outside and how they ventilated the room."], [7, "Dress codes and temperature limits", ["biz", "summer", "default", "go25", "batik"], "A government could ask office workers to leave their jackets at home, tell building managers how low to set the thermostat or require manufacturers to change a machine’s default setting. Each policy gave a different person the final say over the temperature."], [7, "Wind, shade and heat in city streets", ["t112", "greenhousing", "parto", "t146", "ahmedabad", "medellin"], "A row of towers can block the wind reaching homes several streets away. Air conditioners discharge heat outdoors. Both effects extend beyond the property where a building owner or developer makes a decision."], [7, "Shared plants and power grids", ["t152", "t142", "lake", "dubai"], "A computer room may need cooling all night. An office district may draw most heavily on a shared plant in the afternoon. Electricity suppliers and district cooling companies have to provide for both patterns of demand."], [7, "The working life of an air conditioner", ["t141", "imports", "mexico", "pmoc", "t140"], "As the number of air conditioners passed a billion, governments tried to reduce the electricity each one used. In Mexico, researchers followed the bills of households that traded in an old machine for a more efficient model."], [7, "Protection during extreme heat", ["t135", "getcool", "restaurant", "qatar"], "In a care home, residents may need help reaching a cool room. In a restaurant, cooling the air can leave a shortage of fresh air. On an outdoor work site, protection from heat can require stopping work altogether."], [7, "Cooling in rented homes", ["construction", "oregon", "mexicali", "torontoroom", "right"], "A tenant can have an air conditioner in the building and still spend the night in an overheated bedroom. Rental rules specify who may install equipment, who must supply it and which rooms it must serve."], [7, "Cooling beyond the front door", ["t133", "shopfront", "t160", "t162"], "A closed shop door keeps cooled air inside. In Singapore and Hong Kong, developers enclosed the walk between shops as well. In Doha, a cooling system serves the street itself."]], merges={"t32": {"ids": ["t32", "t28"], "date": "1895–1906", "title": "Adding and removing moisture", "place": "Chicago and Brooklyn, United States", "html": "<p>At the <a href=\"https://www.ashrae.org/File%20Library/Technical%20Resources/ASHRAE%20Journal/125thAnniversaryArticles/044-053_Chang_Historical.pdf#page=2\" target=\"_blank\" rel=\"noopener\">Chicago Telephone Company</a> in 1895, a spray trapped dust and added moisture to the air. Seven years later a Brooklyn printer needed to take moisture out. At <a href=\"https://www.carrier.com/us/en/history/invention-of-air-conditioning/\" target=\"_blank\" rel=\"noopener\">Sackett & Wilhelms</a>, paper changed size between passes through the press, throwing colours out of alignment.</p><p>Willis Carrier’s <a href=\"https://www.williscarrier.com/timeline\" target=\"_blank\" rel=\"noopener\">1902 design</a> cooled air until water condensed on the coils. In his <a href=\"https://patents.google.com/patent/US808897A/en\" target=\"_blank\" rel=\"noopener\">1906 patent</a> he placed surfaces in the outgoing air stream to catch droplets from the spray before they reached the room.</p>"}, "t45": {"ids": ["t45", "equal"], "date": "1919–1923", "title": "A common scale for thermal sensation", "place": "Pittsburgh, United States", "html": "<p>The American Society of Heating and Ventilating Engineers opened a <a href=\"https://www.ashrae.org/file%20library/about/mission%20and%20vision/ashrae%20and%20industry%20history/air-conditioning-and-refrigeration-chronology.pdf#page=13\" rel=\"noopener\" target=\"_blank\">research bureau</a> in 1919. Its first <a href=\"https://play.google.com/store/books/details/Heating_Ventilating_Air_Conditioning_Guide?id=7QVLAAAAMAAJ\" rel=\"noopener\" target=\"_blank\">handbook</a> appeared in 1922, giving engineers in different cities a common set of design tables.</p><p>In Pittsburgh, F. C. Houghten and C. P. Yaglou asked people to compare rooms that differed in temperature, humidity and air speed. Their 1923 <a href=\"https://handbook.ashrae.org/handbooks/F21/SI/f21_ch09/F21_Ch09_si.aspx\" rel=\"noopener\" target=\"_blank\">effective temperature index</a> assigned a single value to combinations that felt equally warm.</p>"}, "t51": {"ids": ["t51", "t60"], "date": "1926–1938", "title": "The price of cooling a house or a room", "place": "United States", "html": "<p>Carrier’s <a href=\"https://www.ashrae.org/file%20library/about/mission%20and%20vision/ashrae%20and%20industry%20history/air-conditioning-and-refrigeration-chronology.pdf#page=13\" rel=\"noopener\" target=\"_blank\">Weathermaker</a> began as a gas furnace in 1926. Its blower and ducts could also distribute cooled air in summer, saving a second installation.</p><p>In 1935 Chicago counted <a href=\"https://www.jstage.jst.go.jp/article/jjasnaoe1903/1937/60/1937_60_73/_pdf#page=25\" rel=\"noopener\" target=\"_blank\">103 air-conditioned theatres and just 44 homes</a>. A cinema could spread the cost over hundreds of paying customers at each screening. In 1938 <a href=\"https://fortune.com/article/can-air-conditioning-cozy-up-to-american-consumers-fortune-classics-1938/\" rel=\"noopener\" target=\"_blank\">Fortune</a> asked Americans whether they would pay $1,200 to cool a house or $200 to cool one room. Roughly two in three declined both offers.</p>"}, "t74": {"ids": ["t74", "t80"], "date": "1947–1966", "title": "When a mortgage paid for cooling", "place": "United States", "html": "<p>Levitt & Sons began building on Long Island in 1947. <a href=\"https://www.dfs.ny.gov/system/files/documents/2022/12/second_rpt_redlining_inquiry_20221208.pdf#page=11\" target=\"_blank\" rel=\"noopener\">Restrictive covenants</a> excluded Black families from Levittown, and discriminatory lending limited who could buy a home elsewhere.</p><p>By the late 1950s, <a href=\"https://www.kut.org/austin/2024-06-06/air-conditioned-village-allandale-experiment-ac\" target=\"_blank\" rel=\"noopener\">federally backed mortgages</a> could cover central air conditioning. In 1961 Levitt advertised a house cooled throughout. For families adding cooling to an existing house, suppliers offered instalment plans. A <a href=\"https://dailyiowan.lib.uiowa.edu/DI/1966/di1966-02-22.pdf#page=5\" target=\"_blank\" rel=\"noopener\">1966 Iowa advertisement</a> offered installation with nothing down and the first payment in May.</p>"}, "t71": {"ids": ["t71", "tropicaldesign"], "date": "1948–1970", "title": "Designing for tropical climates", "place": "West Africa, Britain, India and Singapore", "html": "<p>In West Africa and India, <a href=\"https://api.pageplace.de/preview/DT0400.9781317495680_A26759976/preview-9781317495680_A26759976.pdf\" rel=\"noopener\" target=\"_blank\">Maxwell Fry and Jane Drew</a> used projecting roofs and concrete fins to shade windows while leaving openings for air. They helped establish the Architectural Association’s Department of Tropical Architecture in London in 1954. In Kumasi, <a href=\"https://www.archdaily.com/1019568/from-kumasi-to-khartoum-how-architectural-education-in-africa-was-influenced-by-modernism\" rel=\"noopener\" target=\"_blank\">John Owusu Addo’s 1961 community centre</a> paired a covered hall and an open court so performances could move with the weather.</p><p>At Britain’s Building Research Station, George Atkinson used American air-conditioning experiments to advise on naturally ventilated rooms. In Singapore in 1949 and 1950, C. G. Webb <a href=\"https://oem.bmj.com/content/oemed/16/4/297.full.pdf#page=1\" rel=\"noopener\" target=\"_blank\">interviewed people in the rooms they occupied</a> and related their responses to temperature, vapour pressure and air speed.</p>"}, "t83": {"ids": ["t83", "medallion"], "date": "1960s", "title": "Selling the all-electric home", "place": "Japan and the United States", "html": "<p>In 1960s Japan, the <a href=\"https://www.ndl.go.jp/en/gallery/exhibitions/202611\" rel=\"noopener\" target=\"_blank\">three Cs</a> of prosperity were a car, a colour television and a cooler. Manufacturers consulted <a href=\"https://www.cambridge.org/core/journals/business-history-review/article/housewives-and-the-growth-of-the-japanese-electrical-appliance-industry-19501990/9181A61F5723A823C2BBBD98C61B8EA0\" rel=\"noopener\" target=\"_blank\">women who managed households</a> as they designed and marketed appliances.</p><p>In the United States, a <a href=\"https://www.emmitsburgchronicles.com/wp-content/uploads/2018/10/CR_19641210.pdf#page=7\" rel=\"noopener\" target=\"_blank\">1964 Potomac Edison advertisement</a> promoted houses with electric heating and cooling. Customers who installed electric heating could qualify for a lower tariff on all their electricity, including the power they used in summer.</p>"}, "t101": {"ids": ["t101", "t150"], "date": "1975–1993", "title": "Cooling per kilowatt-hour", "place": "United States and Japan", "html": "<p>In 1975 the <a href=\"https://www.ashrae.org/file%20library/about/mission%20and%20vision/ashrae%20and%20industry%20history/air-conditioning-and-refrigeration-chronology.pdf#page=18\" target=\"_blank\" rel=\"noopener\">US equipment industry</a> began listing how much cooling a machine delivered for each unit of electrical input under test conditions. Seasonal ratings accounted for the hours when a machine ran at only part of its capacity.</p><p>Toshiba’s <a href=\"https://www.toshiba-carrier.co.jp/global/news/pdf/Press_Release_en_20210316.pdf#page=2\" target=\"_blank\" rel=\"noopener\">inverter-driven compressor</a> could slow down as a room cooled. A commercial model appeared in 1980 and a <a href=\"https://sts.kahaku.go.jp/sts/detail.php?no=907690930005\" target=\"_blank\" rel=\"noopener\">home version</a> in 1981. In the United States, <a href=\"https://www.energy.gov/cmei/buildings/history-and-impacts\" target=\"_blank\" rel=\"noopener\">minimum seasonal ratings</a> took effect for central split systems in 1992 and single-package units in 1993.</p>"}, "rowland": {"ids": ["rowland", "antarctica"], "date": "1974–1985", "title": "From refrigerant leaks to the ozone layer", "place": "United States and Antarctica", "html": "<p>In <a href=\"https://www.nature.com/articles/249810a0\" rel=\"noopener\" target=\"_blank\">1974</a>, Mario Molina and F. Sherwood Rowland described how chlorofluorocarbons could survive long enough to reach the stratosphere. There, ultraviolet radiation could release chlorine that destroyed ozone.</p><p>In 1985 Joseph Farman, Brian Gardiner and Jonathan Shanklin <a href=\"https://hero.epa.gov/reference/2634/\" rel=\"noopener\" target=\"_blank\">published Antarctic measurements</a> spanning decades. The observations showed a steep decline in ozone over Antarctica each southern spring.</p>"}, "t126": {"ids": ["t126", "philadelphia"], "date": "1995–1999", "title": "Heat warnings and free bus travel", "place": "Philadelphia and Chicago, United States", "html": "<p>In 1995 Philadelphia began matching <a href=\"https://journals.ametsoc.org/view/journals/bams/77/7/1520-0477_1996_077_1519_tphwhw_2_0_co_2.xml\" target=\"_blank\" rel=\"noopener\">weather patterns to past deaths</a>. Forecasters could warn health workers of dangerous conditions up to two days ahead.</p><p>In Chicago that July, officials attributed 514 deaths to heat. Researchers estimated <a href=\"https://pubmed.ncbi.nlm.nih.gov/9314806/\" target=\"_blank\" rel=\"noopener\">696 excess deaths</a> over the month, including deaths recorded under other causes. Working air conditioning and access to transport were both associated with <a href=\"https://pubmed.ncbi.nlm.nih.gov/8649494/\" target=\"_blank\" rel=\"noopener\">lower odds of death</a>.</p><p>In <a href=\"https://stacks.cdc.gov/view/cdc/47657/cdc_47657_DS1.pdf#page=11\" target=\"_blank\" rel=\"noopener\">1999</a>, Chicago opened 34 cooling centres, made 31 schools available and offered free bus travel.</p>"}, "gb50785": {"ids": ["gb50785", "t139"], "date": "2012–2016", "title": "Comfort standards for natural and mixed-mode ventilation", "place": "China and India", "html": "<p>China’s <a href=\"https://img.antpedia.com/standard/files/pdfs_ora/CN-GB/3df/GB_T%2050785-2012_8750.pdf\" rel=\"noopener\" target=\"_blank\">2012 comfort standard</a> distinguished mechanically heated or cooled buildings from those operating without either system. For the latter, assessors could take regional climate and occupants’ ability to adjust their surroundings into account.</p><p>In India, many offices use windows in one season and air conditioning in another. The <a href=\"https://ghtc-india.gov.in/Content/pdf/rachna2/40/PPT.pdf#page=86\" rel=\"noopener\" target=\"_blank\">2016 National Building Code</a> included a comfort equation for these mixed-mode offices, based on <a href=\"https://www.sciencedirect.com/science/article/pii/S0360132315302171\" rel=\"noopener\" target=\"_blank\">6,330 responses</a> in Indian workplaces.</p>"}, "summer": {"ids": ["summer", "malaysiagbi", "indonesia"], "date": "2007–2012", "title": "Cooling limits in public buildings", "place": "China, Malaysia and Indonesia", "html": "<p>China and Malaysia set minimum cooling temperatures for public buildings. Indonesia specified separate ranges for workrooms and circulation spaces. The upper limit for a lobby was 30 °C, three degrees above the limit for an office.</p><table class=\"limits\"><caption>Cooling rules for public buildings covered by each measure</caption><thead><tr><th>Place and year</th><th>Space</th><th>Cooling setting or range</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"https://www.ndrc.gov.cn/xxgk/jd/jd/200706/t20070604_1183056.html\" rel=\"noopener\" target=\"_blank\">China, 2007</a></th><td>Public buildings, with exceptions</td><td>At least 26 °C</td></tr><tr><th scope=\"row\"><a href=\"https://www.mof.gov.my/portal/arkib/ekonomi/2012/bab1.pdf#page=9\" rel=\"noopener\" target=\"_blank\">Malaysia, 2011</a></th><td>Government buildings</td><td>At least 24 °C</td></tr><tr><th scope=\"row\"><a href=\"https://peraturan.bpk.go.id/Download/135358/Permen%20ESDM%20Nomor%2014%20Tahun%202012.pdf#page=7\" rel=\"noopener\" target=\"_blank\">Indonesia, 2012</a></th><td>Workrooms</td><td>24–27 °C</td></tr><tr><th scope=\"row\"><a href=\"https://peraturan.bpk.go.id/Download/135358/Permen%20ESDM%20Nomor%2014%20Tahun%202012.pdf#page=7\" rel=\"noopener\" target=\"_blank\">Indonesia, 2012</a></th><td>Lobbies and corridors</td><td>27–30 °C</td></tr></tbody></table><p>Indonesia also required room thermometers. In centrally cooled buildings, operators were to switch off the compressors half an hour before the working day ended and leave the fans running until closing time.</p>"}, "t112": {"ids": ["t112", "punggol"], "date": "2006–2011", "title": "Wind paths between towers", "place": "Hong Kong and Singapore", "html": "<p>Hong Kong residents called continuous rows of towers <a href=\"https://www.epd.gov.hk/epd/sites/default/files/epd/english/how_help/tools_epr/files/dbwb_er2011e.pdf#page=11\" target=\"_blank\" rel=\"noopener\">‘wall buildings’</a>. They blocked harbour winds from reaching inland streets. In 2006 the city added ventilation to its planning guidelines. Wind can pass further inland when gaps between towers line up with <a href=\"https://www.news.gov.hk/isd/ebulletin/en/category/infrastructureandlogistics/html/ff212abb-2b3e-409a-b106-66c415aeced8.htm\" target=\"_blank\" rel=\"noopener\">open space on the next plot</a>.</p><p>At <a href=\"https://isomer-user-content.by.gov.sg/50/658d5490-3807-491a-88dd-52695d4e6581/uss-punggol.pdf#page=44\" target=\"_blank\" rel=\"noopener\">Treelodge@Punggol</a>, completed in 2010, Singapore’s Housing & Development Board modelled wind and sunlight across a whole housing precinct before construction. In 2011 <a href=\"https://www.devb.gov.hk/filemanager/en/Content_3/GFA_Rev_Feb2011_Eng.pdf#page=8\" target=\"_blank\" rel=\"noopener\">Hong Kong specified openings</a> on sites of at least two hectares or with continuous façades at least 60 metres long.</p>"}, "ahmedabad": {"ids": ["ahmedabad", "telangana"], "date": "2013–2023", "title": "From roof coatings to building regulations", "place": "Ahmedabad and Telangana, India", "html": "<p>Ahmedabad launched India’s first <a href=\"https://www.nrdc.org/press-releases/indian-city-launches-first-ever-heat-wave-preparation-and-warning-system\" target=\"_blank\" rel=\"noopener\">heat action plan</a> in 2013. Four years later the city added <a href=\"https://www.nrdc.org/sites/default/files/keeping-it-cool-roofs-india-fs.pdf#page=3\" target=\"_blank\" rel=\"noopener\">cool roofs</a>. In <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7227734/\" target=\"_blank\" rel=\"noopener\">homes visited that October</a>, every family had a living-room fan and none had air conditioning.</p><p>In the Indian state of Telangana, a 2023 policy went further. <a href=\"https://telangana.gov.in/wp-content/uploads/2023/05/Telangana-Cool-Roof-Policy-2023-2028.pdf#page=21\" target=\"_blank\" rel=\"noopener\">It required cool roofs</a> for residential projects on plots of at least 600 square yards. In government housing for people on low incomes, the requirement applied even on the smallest plots.</p>"}, "medellin": {"ids": ["medellin", "barcelona"], "date": "2017–2020", "title": "Shade along streets and in schoolyards", "place": "Medellín and Barcelona", "html": "<p>In 2017 Medellín began planting along <a href=\"https://www.medellin.gov.co/irj/go/km/docs/pccdesign/medellin/Temas/PlanDesarrollo/instrumentos/Shared%20Content/Documentos/2019/1.%20Seguimiento_PI_Dic2018.pdf#page=147\" target=\"_blank\" rel=\"noopener\">five connected routes</a>. By 2019 the programme covered <a href=\"https://www.unep.org/es/noticias-y-reportajes/reportajes/medellin-se-refresca-con-intervenciones-urbanas-basadas-en-la\" target=\"_blank\" rel=\"noopener\">18 roads and 12 waterways</a>. The planting extended shade from individual parks to the routes people walked between neighbourhoods.</p><p>In Barcelona, <a href=\"https://uia.urban-initiative.eu/en/news/11-schools-barcelona-project-are-now-climate-shelters\" target=\"_blank\" rel=\"noopener\">eleven schools</a> became climate shelters in 2020. Trees and awnings shaded playgrounds, drinking fountains supplied water and insulation reduced heat entering classrooms. The city planned to open the grounds to neighbours during hot weather.</p>"}, "lake": {"ids": ["lake", "marina"], "date": "2004–2006", "title": "District cooling in Toronto and Singapore", "place": "Toronto and Singapore", "html": "<p>In 2004 Toronto connected its first customers to a <a href=\"https://www.enwave.com/toronto-is-home-to-the-worlds-largest-lake-powered-cooling-system-heres-how-it-works\" target=\"_blank\" rel=\"noopener\">district cooling network</a> using water from deep in Lake Ontario. Lake water absorbed heat from a separate circuit carrying water back from downtown buildings. The two streams never mixed.</p><p>Singapore reserved space for chilled-water pipes in the service tunnels beneath Marina Bay. In 2006 <a href=\"https://www.spgroup.com.sg/dam/spgroup/pdf/annual-reports/SP-Group-Annual-Report-FY0607.pdf#page=45\" target=\"_blank\" rel=\"noopener\">One Raffles Quay</a> housed the first plant and became its first customer. By 2026 <a href=\"https://www.spgroup.com.sg/about-us/media-resources/energy-hub/sustainability/sp-group-marks-20-years-of-marina-bay-district-cooling-network-operations-with-plans-for-expansion\" target=\"_blank\" rel=\"noopener\">five kilometres of pipes served 28 buildings</a>.</p>"}, "t142": {"ids": ["t142", "cairopower"], "date": "2020–2023", "title": "Power shortages during summer heat", "place": "California and Egypt", "html": "<p>On 14 and 15 August 2020, California’s grid operator ordered <a href=\"https://www.caiso.com/Documents/Final-Root-Cause-Analysis-Mid-August-2020-Extreme-Heat-Wave.pdf#page=3\" rel=\"noopener\" target=\"_blank\">rotating power cuts</a>. A heatwave across the western United States left the grid short of electricity at peak hours, when households most needed cooling.</p><p>In <a href=\"https://cabinet.gov.eg/News/Details/65146\" rel=\"noopener\" target=\"_blank\">July 2023</a>, Egypt’s government announced that some public employees would work from home on Sundays in August to reduce electricity demand. Closing offices left workers to pay for whatever cooling they needed at home.</p>"}, "getcool": {"ids": ["getcool", "bc"], "date": "2020–2023", "title": "Home cooling for residents at risk", "place": "New York City and British Columbia", "html": "<p>During the first summer of COVID-19, gathering in a cooling centre carried a risk of infection. <a href=\"https://link.springer.com/article/10.1007/s11524-022-00704-9\" target=\"_blank\" rel=\"noopener\">Get Cool NYC</a> installed air conditioners in the homes of nearly 73,000 older residents on low incomes.</p><p>In 2023, two years after the heat dome in western Canada, <a href=\"https://news.gov.bc.ca/releases/2023HLTH0095-001044\" target=\"_blank\" rel=\"noopener\">British Columbia</a> funded portable units for people on low incomes who were medically vulnerable to heat. The province expected its utility to install 8,000 units over three years. Both programmes covered installation as well as the machine.</p>"}}, owner=new Map(), reading=new Map();
 const rootLink=(href,t)=>{const a=document.createElement('a');a.href=href;a.textContent=t;return a};
 const node=(tag,cls,t)=>{const n=document.createElement(tag);n.className=cls;if(t)n.textContent=t;return n};
@@ -958,7 +1105,7 @@ function render(reset=true){
 function offset(){document.body.style.setProperty('--offset',(head.offsetHeight+12)+'px');document.documentElement.style.setProperty('--headerHeight',head.offsetHeight+'px')}
 offset();new ResizeObserver(offset).observe(head);
 function visit(hash){
- history.replaceState({top:scrollY,x:pan.scrollLeft,y:pan.scrollTop,detail:panel.scrollTop},'',location.href);
+ history.replaceState({top:scrollY,scale:zoom,x:pan.scrollLeft,y:pan.scrollTop,detail:panel.scrollTop},'',location.href);
  history.pushState(null,'',hash);render()
 }
 document.addEventListener('click',e=>{
