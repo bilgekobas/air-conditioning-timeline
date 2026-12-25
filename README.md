@@ -6,12 +6,12 @@ Research and writing by Bilge Kobas.
 
 Eight chapters trace how decisions about cooling changed hands from 1586 to the present.
 
-- [Story](https://bilgekobas.github.io/air-conditioning-timeline/#story) groups 153 entries into 34 sections.
+- [Story](https://bilgekobas.github.io/air-conditioning-timeline/#story) groups 145 entries into 34 sections.
 - [Summary](https://bilgekobas.github.io/air-conditioning-timeline/#summary) presents a chronology by section.
 - [Themes](https://bilgekobas.github.io/air-conditioning-timeline/#themes) collects eleven illustrated essays with bibliographies.
-- [Network](https://bilgekobas.github.io/air-conditioning-timeline/#network) connects 177 underlying records.
+- [Network](https://bilgekobas.github.io/air-conditioning-timeline/#network) connects 176 underlying records.
 
-Story includes nine domain filters. Use `#entry/KEY` for a curated account, `#record/KEY` to expand a dated record within a comparison and `#network/KEY` for its connections. Previous timeline and overview links still work.
+Story includes nine domain filters. Use `#entry/KEY` for a curated account, `#record/KEY` to reach the comparison or essay that includes a dated record and `#network/KEY` for its connections. Previous timeline and overview links still work.
 
 ## Site files
 
