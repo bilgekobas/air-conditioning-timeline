@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="650" viewBox="0 0 720 650" role="img" aria-labelledby="t d">
+<title id="t">Two ways to bring air to a hospital bed</title>
+<desc id="d">Above, wind crosses each ward from windows on one long wall to windows on the other. Below, three wards share walls and a main tunnel beneath the corridor distributes air through three branches.</desc>
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path fill="#15645f" d="M0 0L6 3L0 6Z"/></marker>
+<g id="row" stroke="#777" stroke-width="1.6" fill="white"><path d="M0 0h42v22H0zM0 52h42v22H0zM0 104h42v22H0z"/><path d="M9 0v22m0 30v22m0 30v22"/></g>
+<g id="beds"><use href="#row"/><use href="#row" transform="translate(152 0) scale(-1 1)"/></g>
+<g id="open" stroke="#181818" stroke-width="3" fill="none"><path d="M0 43V0h152v43m0 24v28m0 24v43H0v-43m0-24V67"/><use href="#beds" x="0" y="18"/></g>
+<path id="wind" d="M0 0h203" stroke="#15645f" stroke-width="4" marker-end="url(#arrow)"/>
+<g id="closed"><rect width="152" height="162" fill="white" stroke="#181818" stroke-width="3"/><use href="#beds" y="18"/><path d="M76 200V26" fill="none" stroke="#15645f" stroke-width="5" marker-end="url(#arrow)"/></g>
+</defs>
+<rect width="720" height="650" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#171717">
+<text x="12" y="34" font-weight="bold" font-size="29">Separate wards</text>
+<text x="12" y="69" font-size="23">Wind crosses each ward through opposite windows.</text>
+<use href="#open" x="48" y="95"/><use href="#open" x="284" y="95"/><use href="#open" x="520" y="95"/>
+<g transform="translate(20 150)"><use href="#wind"/><use href="#wind" x="236"/><use href="#wind" x="472"/><use href="#wind" y="52"/><use href="#wind" x="236" y="52"/><use href="#wind" x="472" y="52"/></g>
+<path d="M12 291H708" stroke="#aaa"/>
+<text x="12" y="335" font-weight="bold" font-size="29">Belfast, 1903</text>
+<text x="12" y="370" font-size="23">Each ward receives air from a branch below the floor.</text>
+<rect x="132" y="554" width="456" height="61" fill="#ededeb"/>
+<use href="#closed" x="132" y="393"/><use href="#closed" x="284" y="393"/><use href="#closed" x="436" y="393"/>
+<path d="M69 593H513" stroke="#15645f" stroke-width="6" fill="none"/>
+<g font-size="22" fill="#15645f"><text x="10" y="600">Fans</text><text x="358" y="639" text-anchor="middle">Main air tunnel under the corridor</text></g>
+</g></svg>
