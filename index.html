@@ -419,7 +419,101 @@ figure.cgFig{--lab:11em;--val:4em;max-width:780px;width:80%;margin:2.6rem auto 4
 #themesView .protocol thead th{border-block:1px solid #222}
 #themesView .protocol tbody th{color:var(--red)}
 #themesView .note{font:14px/1.5 Work,Arial,sans-serif;margin:1em 0 2.8em}
-#themesView .threfs li{overflow-wrap:anywhere}</style><body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
+#themesView .threfs li{overflow-wrap:anywhere}/* Photographs and printed matter. Keep scientific colour keys intact. */
+@media screen and (hover:hover) and (pointer:fine) {
+ :is(#reading,#themesView) img.ink-photo{filter:grayscale(1);transition:filter .38s ease}
+ :is(#reading,#themesView) :is(img.ink-photo:hover,a:focus-visible img.ink-photo,a.thitem:hover img.ink-photo){filter:grayscale(0)}
+}
+/* A touch reader can reveal colour without an extra tap or losing the link. */
+@keyframes page-colour{0%,100%{filter:grayscale(1)}32%,68%{filter:grayscale(0)}}
+@media screen and (hover:none) and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  :is(#reading,#themesView) img.ink-photo{animation:page-colour linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%}
+ }
+}
+@media(prefers-reduced-motion:reduce){:is(#reading,#themesView) img.ink-photo{transition:none}}
+:is(#reading,#themesView) figure a:has(img):focus-visible{outline:2px solid var(--red);outline-offset:5px}
+#themesView{margin-inline:auto}
+#themesView .thplates figure>a:first-child{display:block}
+#themesView .thplates figcaption{padding-top:.8rem}
+#themesView .thplates img{height:auto}
+@media(min-width:920px){
+ /* Portraits and documents share a row with the account they illustrate. */
+ #reading article.side-art{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,53fr);column-gap:7%;align-items:start;padding-inline:7%}
+ #reading article.side-art.art-right{grid-template-columns:minmax(0,53fr) minmax(0,39fr)}
+ #reading .side-art>.story{grid-area:1/2;display:block;margin:0}
+ #reading .side-art.art-right>.story{grid-column:1}
+ #reading .side-art>.story .label{margin-bottom:1.55rem;padding-top:1.15rem;border-color:var(--red)}
+ #reading .side-art .label h3{font-size:clamp(2rem,3.2vw,3.45rem);line-height:1.02}
+ #reading .side-art .label span{margin-top:.65rem}
+ #reading .side-art .label .stamp{margin:0 0 .7rem;font-size:clamp(3.2rem,6.3vw,6.4rem);line-height:.98;letter-spacing:-.04em;overflow-wrap:anywhere}
+ #reading .side-art .label .stamp.period{font-size:clamp(2.4rem,4.2vw,4.6rem)}
+ #reading article.side-art>.solo{display:block;grid-area:1/1;margin:0;align-self:start}
+ #reading article.side-art.art-right>.solo{grid-column:2}
+ #reading article.side-art>.solo figure{display:block}
+ #reading article.side-art>.solo figure>a{display:block}
+ #reading article.side-art>.solo figure img{width:100%!important;height:auto;max-height:76vh;object-position:center}
+ #reading article.side-art>.solo figcaption{border:0;padding-top:.85rem}
+ /* Reverse the direction of selected date spreads and open out panoramas. */
+ #reading .reverse-art>.spread{grid-template-columns:61% 39%;margin:0 0 2.8rem}
+ #reading .reverse-art>.spread figure{grid-area:1/1}
+ #reading .reverse-art>.spread figure img{object-position:right center}
+ #reading .reverse-art>.spread figcaption{padding-left:12%;margin:0 2% 0 auto;max-width:70ch}
+ #reading .reverse-art>.spread>.stamp{grid-area:1/2;text-align:left;transform:none;padding:0 6% 0 8%;margin-bottom:3rem}
+ #reading .reverse-art>.spread.year>.stamp{display:flex;align-items:center;padding:0;transform:translateX(-6%);font-size:min(12vw,12rem)}
+ #reading .reverse-art>.spread.year>.stamp:after{display:none}
+ #reading .reverse-art>.spread.year>.stamp:before{content:'';width:.34em;height:.063em;background:currentColor;margin-right:.04em}
+ #reading .wide-art>.spread{display:block;margin:0 6% 2.8rem}
+ #reading .wide-art>.spread>.stamp{text-align:left;transform:none;padding:0;margin:0 0 .18em;font-size:clamp(4rem,7vw,7.8rem);letter-spacing:-.04em}
+ #reading .wide-art>.spread.year>.stamp:after{display:none}
+ #reading .wide-art>.spread figure img{max-height:84vh;object-position:center}
+ #reading .wide-art>.spread figcaption{padding-left:0;margin:0 0 0 auto;max-width:60%}
+ #reading .plates.offset-pair{gap:4%;margin-inline:6%}
+ #reading .offset-pair figure:first-child{flex:1.32}
+ #reading .offset-pair figure+figure{margin-top:clamp(3rem,6vw,6rem)}
+ /* Essay spreads keep the paragraph sequence intact. */
+ #themesView .page-pair{display:grid;align-items:center;grid-template-columns:minmax(0,53fr) minmax(0,39fr);gap:7%;margin:2.6rem 0 3.8rem}
+ #themesView .page-pair.left{grid-template-columns:minmax(0,39fr) minmax(0,53fr)}
+ #themesView .page-pair>.thbody{grid-area:1/1;width:100%;margin:0}
+ #themesView .page-pair.left>.thbody{grid-column:2}
+ #themesView .page-pair>.thplates{grid-area:1/2;width:100%;margin:0}
+ #themesView .page-pair.left>.thplates{grid-column:1}
+ #themesView .page-pair>.thbody>:first-child{margin-top:0}
+ #themesView .page-pair>.thbody>:last-child{margin-bottom:0}
+ #themesView .page-pair figure img{max-height:74vh}
+ #themesView .thplates.panorama{margin:3.5rem 0 4.5rem}
+ #themesView .panorama figure{max-width:none;display:grid;grid-template-columns:minmax(0,73fr) minmax(0,22fr);gap:5%;align-items:end}
+ #themesView .panorama figure img{width:100%;max-height:none}
+ #themesView .panorama figcaption{margin:0;padding:1rem 0 0;border-top:1px solid var(--red)}
+ #themesView .thplates.diptych{align-items:flex-start;gap:5%;margin:3.6rem 0 4.4rem}
+ #themesView .diptych figure:first-child{flex:1.3}
+ #themesView .diptych figure:last-child{margin-top:5.5vw}
+ #themesView .diptych.invert figure:first-child{flex:1;margin-top:5.5vw}
+ #themesView .diptych.invert figure:last-child{flex:1.35;margin-top:0}
+ #themesView .diptych figure img{width:100%;max-height:76vh;object-position:center bottom}
+ #themesView .thbody>.inset-plate{margin:2.75rem -10% 3.5rem;max-width:none}
+ #themesView .thbody>.inset-plate img{width:100%;height:auto;max-height:none}
+}
+@media(max-width:919px){
+ #themesView .inset-plate{margin:1.75rem 0}
+ #themesView .page-pair{margin-block:1.6rem}
+}
+@media(max-width:750px){
+ #themesView .thplates figure img{max-height:none}
+ #themesView .page-pair .thplates{max-width:92%;margin-inline:0 auto}
+ #themesView .page-pair:not(.left) .thplates{margin-inline:auto 0}
+ #themesView .thplates.panorama{margin-inline:-5.55%}
+ #themesView .thplates.panorama figcaption{padding-inline:5%}
+ #themesView .thplates.panorama img{width:100%}
+}
+@media(min-width:920px){
+ #reading .reverse-art>.spread.period>.stamp{overflow-wrap:anywhere;font-size:clamp(2.5rem,4.2vw,4.9rem)}
+ #themesView .page-pair .thbody{min-width:0}
+ #themesView .page-pair .thbody p{overflow-wrap:break-word}
+ #themesView .thplates:has(img[src*="zhong-flow"]) img{max-height:88vh}
+}
+
+</style><body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
 <style>
 #bibliography ol{list-style:none;padding-inline-start:0;margin:1.75rem 0 0}
 #bibliography li{overflow-wrap:anywhere;break-inside:avoid;padding:0.65rem 0 0.65rem 1.15rem;text-indent:-1.15rem;margin:0;line-height:1.48}
@@ -1148,7 +1242,7 @@ function switchView(route,code,reset){
  if(themed){
   const key=Object.hasOwn(readings,code)?code:'index';
   if(themesView.dataset.reading!==key){
-   themesView.innerHTML=readings[key][1];themesView.dataset.reading=key;
+   themesView.innerHTML=readings[key][1];themesView.dataset.reading=key;composeEssay(themesView,key);
   }
  }
  toggle.hidden=rail.hidden=stream.hidden=alt;
@@ -1243,6 +1337,84 @@ for(const [c,name] of Object.entries(domains)){
 }
 document.body.classList.add('isStory');
 main.replaceChildren(intro,heading,...chapters.flatMap((ch,i)=>[ch,...storyBuckets[i]]));
+// These are layout choices for specific prints, not positions in a filtered list.
+function preparePrints(root){
+ const keyed=/\.svg|archive-red\.|philadelphia-lst|history-chart|california-demand|zhong-flow|ahmedabad-day|history-food|history-jp7|chart\.webp|b-08-(36-01|61|68-0[23])|konz-(men|women)/;
+ for(const img of root.querySelectorAll('img')){
+  if(!keyed.test(img.getAttribute('src')||'')&&!img.closest('.evidence,.atlas-story,.paired-maps'))img.classList.add('ink-photo');
+ }
+}
+function composeStory(){
+ const positions={
+  'side-art':'lahore qingice bhisti t15 t33 yorksurvey kuwait t111 neighbour imports',
+  'side-art art-right':'khas penang t5 t32 t71 portable t89 stack t135',
+  'reverse-art':'calcutta t8 t14 windows t50 t63 bombay malayanrail t74 t84 power t103 t126 t112 turnoff',
+  'wide-art':'t6 e26a t133 ahmedabad t160'
+ };
+ for(const [classes,ids] of Object.entries(positions)){
+  for(const id of ids.split(' ')){
+   const a=reading.get(id);
+   if(!a)continue;
+   if(!classes.startsWith("side-art")&&!a.querySelector(":scope > .spread > .stamp"))continue;
+   if(classes.startsWith('side-art')){
+    if(a.querySelectorAll('figure').length!==1)continue;
+    const spread=a.querySelector(':scope > .spread');
+    if(spread){
+     const stamp=spread.querySelector('.stamp');
+     if(!stamp)continue;
+     stamp.classList.add(spread.classList.contains('year')?'year':'period');
+     a.querySelector('.label').prepend(stamp);
+     spread.className='plates solo';
+     a.querySelector('.story').after(spread);
+    }
+    if(!a.querySelector(':scope > .plates.solo'))continue;
+   }
+   a.classList.add(...classes.split(' '));
+  }
+ }
+ for(const id of ['t6','t50','t63','tradepress','t52','e26a']){
+  reading.get(id)?.querySelector(':scope > .plates:not(.solo)')?.classList.add('offset-pair');
+ }
+ preparePrints(main);
+}
+function composeEssay(root,essay){
+ const layouts={
+  sleep:['wide','right2','left2'],access:['pair','left2','right3','equal','invert'],
+  modern:['left1','pair','invert','equal','pair','invert','pair'],
+  windows:['right1','equal','wide','left2','wide','right2','pair','equal'],
+  industry:['left3'],climate:['right2'],control:['equal','invert'],power:['left1','wide'],
+  heat:['left3','right4'],health:['wide'],off:['right2']
+ };
+ const photos=[...root.querySelectorAll(':scope > .thplates')];
+ photos.forEach((plate,i)=>{
+  const mode=layouts[essay]?.[i];
+  if(!mode||mode==='equal')return;
+  if(mode==='wide'){plate.classList.add('panorama');return}
+  if(mode==='pair'||mode==='invert'){
+   plate.classList.add('diptych');if(mode==='invert')plate.classList.add('invert');return;
+  }
+  const prev=plate.previousElementSibling;
+  if(!prev?.classList.contains('thbody'))return;
+  const count=Number(mode.slice(-1)),parts=[...prev.children];
+  let at=Math.max(0,parts.length-count);
+  if(parts[at-1]?.matches('h2'))at--;
+  const wrap=document.createElement('div'),copy=document.createElement('div');
+  wrap.className='page-pair '+mode.slice(0,-1);
+  copy.className='thbody';
+  plate.before(wrap);copy.append(...parts.slice(at));wrap.append(copy,plate);
+  if(!prev.children.length)prev.remove();
+ });
+ // Reuse the two study illustrations with their original credits.
+ const study={body:['mild','Pallubinsky and colleagues'],comfort:['senselab','In an experiment at SenseLab']}[essay];
+ if(study){
+  const para=[...root.querySelectorAll('.thbody p')].find(p=>p.textContent.startsWith(study[1]));
+  const fig=reading.get(study[0])?.querySelector('figure')?.cloneNode(true);
+  if(para&&fig){fig.classList.add('inset-plate');para.after(fig)}
+ }
+ preparePrints(root);
+}
+
+composeStory();
 function buildChronology(){
  const wrap=node('div','sumPan'),chart=node('div','sumChart'),top=node('div','sumTop');
  wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Chronology by section, scroll horizontally');
