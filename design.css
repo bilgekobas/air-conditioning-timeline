@@ -1,0 +1,147 @@
+/* Shared presentation for dates, illustrations and their captions. */
+body {
+  --red: #e32620;
+  --story-inset: 11%;
+  --entry-year-size: 3rem;
+  --media-height: 72vh;
+}
+
+/* A date identifies an entry; its size does not encode importance or duration. */
+#reading article .label .stamp,
+#reading article.side-art .label .stamp {
+  display: block;
+  position: static;
+  padding: 0;
+  margin: 0 0 .85rem;
+  font: 700 var(--entry-year-size)/1.05 Display, Impact, sans-serif;
+  letter-spacing: -.025em;
+  color: var(--red);
+  text-align: left;
+  text-wrap: balance;
+  white-space: normal;
+  overflow-wrap: normal;
+  transform: none;
+}
+#reading article .stamp::before,
+#reading article .stamp::after,
+#reading article.repeat .label::before { content: none; }
+#networkView .point time { font-size: 16px; }
+
+/* Match the leading edge of text, standalone plates and adjacent-image layouts. */
+#reading article > .story,
+#reading article > .plates,
+#reading article > .wardpair { margin-inline: var(--story-inset); }
+#reading article > .plates { gap: 2rem; align-items: flex-start; }
+#reading article > .lead-plate { margin-block: 2.5rem 3rem; }
+#reading article > .plates.solo { display: block; }
+#reading article.side-art { padding-inline: var(--story-inset); }
+#reading article.side-art > .story,
+#reading article.side-art > .plates { margin-inline: 0; }
+
+/* The figure itself follows the visible image width, including tall documents. */
+:is(#reading, #themesView, #overviewView) figure.media-frame {
+  --media-ratio: 1.5;
+  width: 100%;
+  max-width: min(100%, calc(var(--media-height) * var(--media-ratio)));
+  min-width: 0;
+  align-self: flex-start;
+  justify-self: start;
+  break-inside: avoid;
+}
+#reading article .plates figure.media-frame,
+#reading article.side-art > .solo figure.media-frame,
+#themesView .thplates figure.media-frame {
+  display: block;
+  margin-left: 0;
+  margin-right: 0;
+}
+:is(#reading, #themesView, #overviewView) figure.media-frame > a:has(img) {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+:is(#reading, #themesView, #overviewView) figure.media-frame img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: left top;
+  margin: 0 !important;
+}
+#reading article .plates figure.media-frame figcaption,
+#reading article.side-art > .solo figure.media-frame figcaption,
+#reading figure.media-frame figcaption,
+#themesView .thplates figure.media-frame figcaption,
+#themesView .thplates.panorama figure.media-frame figcaption,
+#overviewView figure.media-frame figcaption {
+  width: 100%;
+  max-width: none;
+  margin: .65rem 0 0;
+  padding: 0;
+  border: 0;
+  color: #414141;
+  font: .875rem/1.48 Work, Arial, sans-serif;
+  text-align: left;
+}
+:is(#reading, #themesView, #overviewView) figure.media-frame figcaption small {
+  margin-top: .5rem;
+  font-size: .75rem;
+  line-height: 1.48;
+  color: #666;
+}
+
+/* Keep comparison drawings at the common scale established for their pair. */
+#reading .wardpair figure.media-frame,
+#themesView .thplates:has(img[src*="birmingham-1897"]) figure.media-frame {
+  max-width: none;
+}
+
+#themesView .thplates { justify-content: flex-start; }
+#themesView .page-pair { align-items: start; }
+#themesView .page-pair .thplates { max-width: 100%; }
+#themesView .panorama figure.media-frame { margin-inline: 0; }
+#themesView .thplates.panorama { margin-inline: 0; }
+#reading #chapter-e1 figure.media-frame { margin-left: 0; }
+
+/* Every illustration uses the same reveal, including SVGs and colour figures. */
+@media screen {
+  :is(#reading, #themesView, #overviewView, #sumCard) img {
+    filter: grayscale(1);
+    transition: filter .25s ease;
+    animation: none;
+  }
+  :is(#reading, #themesView, #overviewView) figure:is(:hover, :focus-within) img,
+  :is(#reading, #themesView, #overviewView, #sumCard) a:is(:hover, :focus-visible) img,
+  #sumCard:hover img {
+    filter: grayscale(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#reading, #themesView, #overviewView, #sumCard) img { transition: none; }
+}
+
+@media (max-width: 950px) {
+  body { --story-inset: 6%; }
+}
+@media (max-width: 919px) {
+  #reading article.side-art { padding-inline: 0; }
+  #reading article.side-art > .story,
+  #reading article.side-art > .plates { margin-inline: var(--story-inset); }
+}
+@media (max-width: 750px) {
+  body { --entry-year-size: 2.5rem; --media-height: 100vh; }
+  :is(#reading, #themesView, #overviewView) figure.media-frame { max-width: 100%; }
+  #themesView .page-pair .thplates,
+  #themesView .page-pair:not(.left) .thplates { max-width: 100%; margin-inline: 0; }
+  #reading article > .plates { display: block; }
+  #reading article > .plates figure + figure { margin-top: 2rem; }
+  #reading article .plates figure.media-frame figcaption,
+  #reading article.side-art > .solo figure.media-frame figcaption,
+  #reading figure.media-frame figcaption,
+  #themesView .thplates figure.media-frame figcaption,
+  #themesView .thplates.panorama figure.media-frame figcaption { font-size: .8125rem; }
+}

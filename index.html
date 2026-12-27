@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>A history of air conditioning</title><link href="style.css?v=db301b" rel="stylesheet"/><link href="cooling.css" rel="stylesheet"/><style id="reader-css">
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>A history of air conditioning</title><link href="style.css?v=e32620" rel="stylesheet"/><link href="cooling.css" rel="stylesheet"/><style id="reader-css">
 .historyIntro{max-width:680px;width:88%;margin:clamp(2rem,5vw,5rem) auto 0;font:clamp(18px,1.55vw,21px)/1.55 Georgia,serif;text-wrap:pretty}
 .historyIntro p{margin:0 0 1.05em}.historyIntro a{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.18em}
 #stream .plain .plates.solo img{max-height:80vh;width:auto;max-width:100%;margin:auto;object-fit:contain}
@@ -419,25 +419,12 @@ figure.cgFig{--lab:11em;--val:4em;max-width:780px;width:80%;margin:2.6rem auto 4
 #themesView .protocol thead th{border-block:1px solid #222}
 #themesView .protocol tbody th{color:var(--red)}
 #themesView .note{font:14px/1.5 Work,Arial,sans-serif;margin:1em 0 2.8em}
-#themesView .threfs li{overflow-wrap:anywhere}/* Photographs and printed matter. Keep scientific colour keys intact. */
-@media screen and (hover:hover) and (pointer:fine) {
- :is(#reading,#themesView) img.ink-photo{filter:grayscale(1);transition:filter .38s ease}
- :is(#reading,#themesView) :is(img.ink-photo:hover,a:focus-visible img.ink-photo,a.thitem:hover img.ink-photo){filter:grayscale(0)}
-}
-/* A touch reader can reveal colour without an extra tap or losing the link. */
-@keyframes page-colour{0%,100%{filter:grayscale(1)}32%,68%{filter:grayscale(0)}}
-@media screen and (hover:none) and (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  :is(#reading,#themesView) img.ink-photo{animation:page-colour linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%}
- }
-}
-@media(prefers-reduced-motion:reduce){:is(#reading,#themesView) img.ink-photo{transition:none}}
-:is(#reading,#themesView) figure a:has(img):focus-visible{outline:2px solid var(--red);outline-offset:5px}
+#themesView .threfs li{overflow-wrap:anywhere}:is(#reading,#themesView) figure a:has(img):focus-visible{outline:2px solid var(--red);outline-offset:5px}
 #themesView{margin-inline:auto}
 #themesView .thplates figure>a:first-child{display:block}
 #themesView .thplates figcaption{padding-top:.8rem}
 #themesView .thplates img{height:auto}
-#themesView figure.original-colour img{filter:none}
+
 @media(min-width:920px){
  /* Portraits and documents share a row with the account they illustrate. */
  #reading article.side-art{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,53fr);column-gap:7%;align-items:start;padding-inline:7%}
@@ -514,7 +501,8 @@ figure.cgFig{--lab:11em;--val:4em;max-width:780px;width:80%;margin:2.6rem auto 4
  #themesView .thplates:has(img[src*="zhong-flow"]) img{max-height:88vh}
 }
 
-</style><body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
+</style><link rel="stylesheet" href="design.css?v=20261227">
+<body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
 <style>
 #bibliography ol{list-style:none;padding-inline-start:0;margin:1.75rem 0 0}
 #bibliography li{overflow-wrap:anywhere;break-inside:avoid;padding:0.65rem 0 0.65rem 1.15rem;text-indent:-1.15rem;margin:0;line-height:1.48}
@@ -1351,9 +1339,18 @@ document.body.classList.add('isStory');
 main.replaceChildren(intro,heading,...chapters.flatMap((ch,i)=>[ch,...storyBuckets[i]]));
 // These are layout choices for specific prints, not positions in a filtered list.
 function preparePrints(root){
- const keyed=/hospital-register|ecometer|\.svg|archive-red\.|philadelphia-lst|history-chart|california-demand|zhong-flow|ahmedabad-day|history-food|history-jp7|chart\.webp|b-08-(36-01|61|68-0[23])|konz-(men|women)/;
  for(const img of root.querySelectorAll('img')){
-  if(!keyed.test(img.getAttribute('src')||'')&&!img.closest('.evidence,.atlas-story,.paired-maps'))img.classList.add('ink-photo');
+  img.classList.add('ink-photo');
+  const figure=img.closest('figure');
+  if(!figure||figure.querySelectorAll('img').length!==1||!figure.querySelector('figcaption'))continue;
+  figure.classList.add('media-frame');
+  const size=()=>{
+   const w=img.naturalWidth||Number(img.getAttribute('width'));
+   const h=img.naturalHeight||Number(img.getAttribute('height'));
+   if(w>0&&h>0)figure.style.setProperty('--media-ratio',String(w/h));
+  };
+  size();
+  if(!img.complete)img.addEventListener('load',size,{once:true});
  }
 }
 function composeStory(){
@@ -1387,7 +1384,17 @@ function composeStory(){
  for(const id of ['t6','t50','t63','tradepress','t52','e26a']){
   reading.get(id)?.querySelector(':scope > .plates:not(.solo)')?.classList.add('offset-pair');
  }
+ // Keep each entry's date, title and location together, independent of image layout.
+ for(const a of reading.values()){
+  const story=a.querySelector(':scope > .story'),label=story?.querySelector('.label');
+  if(!label)continue;
+  const stamp=label.querySelector('.stamp')||a.querySelector(':scope > .spread > .stamp')||a.querySelector(':scope > .warddate')||document.createElement('div');
+  stamp.className='stamp';stamp.textContent=year(a);label.prepend(stamp);
+  const spread=a.querySelector(':scope > .spread');
+  if(spread){spread.className='plates solo lead-plate';story.after(spread)}
+ }
  preparePrints(main);
+ preparePrints(overview);
 }
 function composeEssay(root,essay){
  const layouts={
