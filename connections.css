@@ -48,23 +48,10 @@
 .mapKey .secondaryKey { background: #dedede; border-color: #909090; }
 .mapKey .otherKey { opacity: .2; }
 #mapStatus { flex: 1 1 25rem; }
-#networkView #plane.focused-map .point:is(.chosen, .lit, .secondary) {
-  width: var(--focus-card-width);
-  max-width: var(--focus-card-width);
-  min-height: 64px;
-  padding: 8px 10px;
-  gap: 4px;
-  align-items: flex-start;
-  text-align: left;
-  line-height: 1.22;
-  z-index: 4;
-}
-#networkView #plane.focused-map .point:is(.chosen, .lit, .secondary) small { display: none; }
-#networkView #plane.focused-map .point:is(.chosen, .lit, .secondary) time { font-size: 14px; margin: 0; }
-#networkView #plane.focused-map .point:is(.chosen, .lit, .secondary) span { font-size: 15px; line-height: 1.22; }
-#networkView #plane.focused-map .point[data-degree="other"] { opacity: .055; z-index: 0; }
-#networkView #plane.focused-map path.secondary { stroke-width: calc(.85px / var(--map-zoom, 1)); opacity: .5; }
-#networkView #plane.focused-map path.lit { stroke-width: calc(1.4px / var(--map-zoom, 1)); }
+#networkView #plane.tracing .point[data-degree="other"] { opacity: .055; z-index: 0; }
+#networkView #plane.tracing .point.secondary { z-index: 2; }
+#networkView #plane.tracing path.secondary { stroke-width: calc(.85px / var(--map-zoom, 1)); opacity: .5; }
+#networkView #plane.tracing path.lit { stroke-width: calc(1.4px / var(--map-zoom, 1)); }
 @media (max-width: 640px) {
   #networkView #netTools #findEntry { flex-basis: calc(100% - 9rem); }
   #networkView #netTools #scale { margin-left: 0; }

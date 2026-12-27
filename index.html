@@ -502,7 +502,7 @@ figure.cgFig{--lab:11em;--val:4em;max-width:780px;width:80%;margin:2.6rem auto 4
 }
 
 </style><link rel="stylesheet" href="design.css?v=20261227b">
-<link rel="stylesheet" href="connections.css?v=20261227-focus">
+<link rel="stylesheet" href="connections.css?v=20261227-scattered">
 <body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
 <style>
 #bibliography ol{list-style:none;padding-inline-start:0;margin:1.75rem 0 0}
@@ -1082,7 +1082,7 @@ net.innerHTML=`<h1 class="visuallyHidden">Connections</h1><div id="netTools">
 <div id="netNote"><span class="mapKey"><i class="directKey" aria-hidden="true"></i>Selected + direct</span><span class="mapKey"><i class="secondaryKey" aria-hidden="true"></i>Two steps away</span><span class="mapKey"><i class="otherKey" aria-hidden="true"></i>Other entries</span><span id="mapStatus" aria-live="polite">Select a box to trace its connections. Drag to move; use + to zoom.</span></div>`;
 const pan=by('pan'),plane=by('plane'),svg=plane.querySelector('svg'),panel=by('expand'),finder=by('findEntry'),detailsButton=by('mapDetails');
 const points=new Map(),edges=[];
-let selected='',mapMode='',zoom=1,wide=0,tall=0,fitMode='all',focusLayout=false;
+let selected='',mapMode='',zoom=1,wide=0,tall=0,fitMode='all';
 const sorted=articles.slice().sort((a,b)=>(parseInt(start(a))||2026)-(parseInt(start(b))||2026));
 finder.add(new Option('Find an entry…',''));
 for(const a of sorted){
@@ -1109,7 +1109,6 @@ function makeNodes(){
 }
 function layout(){
  if(net.hidden||!mapMode)return;
- plane.classList.remove('focused-map');
  const placed=[];
  for(const p of [...points.values()].sort((a,b)=>a.pos[1]-b.pos[1])){
   p.x=p.pos[0]*1.72;
@@ -1121,54 +1120,8 @@ function layout(){
  }
  wide=Math.ceil(Math.max(...placed.map(p=>p.x+p.node.offsetWidth/2+24)));
  tall=Math.ceil(Math.max(...placed.map(p=>p.bottom+24)));
- if(focusLayout&&selected)layoutSelection();
  plane.style.width=wide+'px';plane.style.height=tall+'px';
  for(const {from:a,to:b,path} of edges)path.setAttribute('d','M'+a.x+' '+a.y+' L'+b.x+' '+b.y);
-}
-function bestSelectionGrid(directHeights,secondaryHeights,cardWidth,rootHeight,viewWidth,viewHeight){
- const gap=16,levelGap=34;
- let best;
- for(let columns=1;columns<=Math.max(1,directHeights.length,secondaryHeights.length);columns++){
-  const width=columns*cardWidth+(columns-1)*gap;
-  let height=rootHeight;
-  for(const heights of [directHeights,secondaryHeights])if(heights.length){
-   height+=levelGap;
-   for(let i=0;i<heights.length;i+=columns)height+=Math.max(...heights.slice(i,i+columns))+(i?gap:0);
-  }
-  const scale=Math.min(1.15,Math.max(1,viewWidth-72)/width,Math.max(1,viewHeight-72)/height);
-  if(!best||scale>best.scale+.001||(Math.abs(scale-best.scale)<.001&&width*height<best.width*best.height))best={columns,width,height,scale,gap,levelGap};
- }
- return best;
-}
-function layoutSelection(){
- const {direct,secondary}=neighbourhood(selected),root=points.get(selected);
- const first=[...points.values()].filter(p=>direct.has(p.k));
- const second=[...points.values()].filter(p=>secondary.has(p.k));
- plane.classList.add('focused-map');
- const cardWidth=pan.clientWidth<600?170:200;
- plane.style.setProperty('--focus-card-width',cardWidth+'px');
- const rootHeight=root.node.offsetHeight;
- const grid=bestSelectionGrid(first.map(p=>p.node.offsetHeight),second.map(p=>p.node.offsetHeight),cardWidth,rootHeight,pan.clientWidth,pan.clientHeight);
- const centreX=Math.max(grid.width/2+32,Math.min(wide-grid.width/2-32,root.x));
- let top=Math.max(32,Math.min(tall-grid.height-32,root.y-grid.height/2));
- root.x=centreX;root.y=top+rootHeight/2;
- root.node.style.left=root.x+'px';root.node.style.top=root.y+'px';
- top+=rootHeight;
- for(const group of [first,second]){
-  if(!group.length)continue;
-  top+=grid.levelGap;
-  for(let i=0;i<group.length;i+=grid.columns){
-   const row=group.slice(i,i+grid.columns),rowWidth=row.length*cardWidth+(row.length-1)*grid.gap;
-   const height=Math.max(...row.map(p=>p.node.offsetHeight));
-   row.forEach((p,j)=>{
-    p.x=centreX-rowWidth/2+cardWidth/2+j*(cardWidth+grid.gap);p.y=top+height/2;
-    p.node.style.left=p.x+'px';p.node.style.top=p.y+'px';
-   });
-   top+=height+grid.gap;
-  }
-  top-=grid.gap;
- }
- wide=Math.max(wide,Math.ceil(centreX+grid.width/2+32));tall=Math.max(tall,Math.ceil(top+32));
 }
 function viewCentre(){
  const p=pan.getBoundingClientRect(),r=plane.getBoundingClientRect();
@@ -1190,17 +1143,18 @@ function neighbourhood(k){
  }
  return {direct,secondary};
 }
-function fitBounds(bounds){
+function fitBounds(bounds,minimumScale=0,anchor){
  const w=Math.max(1,bounds.right-bounds.left),h=Math.max(1,bounds.bottom-bounds.top);
  const scale=Math.min(1.3,Math.max(1,pan.clientWidth-32)/w,Math.max(1,pan.clientHeight-32)/h);
- scaleTo(scale,(bounds.left+bounds.right)/2,(bounds.top+bounds.bottom)/2);
+ const readable=scale<minimumScale;
+ scaleTo(Math.max(scale,minimumScale),readable&&anchor?anchor.x:(bounds.left+bounds.right)/2,readable&&anchor?anchor.y:(bounds.top+bounds.bottom)/2);
 }
 function fitCurrent(){
  if(fitMode==='all')fitBounds({left:0,top:0,right:wide,bottom:tall});
- else if(fitMode==='related'&&selected){
+ else if((fitMode==='related'||fitMode==='selection')&&selected){
   const {direct,secondary}=neighbourhood(selected),keys=new Set([selected,...direct,...secondary]);
   const group=[...points.values()].filter(p=>keys.has(p.k));
-  fitBounds({left:Math.min(...group.map(p=>p.x-p.node.offsetWidth/2))-20,right:Math.max(...group.map(p=>p.x+p.node.offsetWidth/2))+20,top:Math.min(...group.map(p=>p.y-p.node.offsetHeight/2))-20,bottom:Math.max(...group.map(p=>p.y+p.node.offsetHeight/2))+20});
+  fitBounds({left:Math.min(...group.map(p=>p.x-p.node.offsetWidth/2))-20,right:Math.max(...group.map(p=>p.x+p.node.offsetWidth/2))+20,top:Math.min(...group.map(p=>p.y-p.node.offsetHeight/2))-20,bottom:Math.max(...group.map(p=>p.y+p.node.offsetHeight/2))+20},fitMode==='selection'?1:0,points.get(selected));
  }
 }
 function light(k){
@@ -1235,10 +1189,10 @@ function setDetails(open,focus=false){
 }
 by('scale').onclick=e=>{
  const i=[...e.currentTarget.children].indexOf(e.target);
- if(i===1){fitMode='all';focusLayout=false;layout();fitCurrent()}
+ if(i===1){fitMode='all';fitCurrent()}
  else if(i>=0){fitMode='manual';scaleTo(zoom*(i===0?1/1.28:1.28))}
 };
-by('fitConnections').onclick=()=>{fitMode='related';focusLayout=true;layout();fitCurrent()};
+by('fitConnections').onclick=()=>{fitMode='related';fitCurrent()};
 detailsButton.onclick=()=>setDetails(panel.hidden,true);
 by('mapReset').onclick=()=>{fitMode='all';visit('#connections')};
 finder.onchange=()=>visit('#connections'+(finder.value?'/'+finder.value:''));
@@ -1275,8 +1229,7 @@ function showConnections(k,state){
   if(selected==='wartime'){}else if(essayOnly[selected])detail.insertAdjacentHTML('beforeend','<a href="#themes/'+essayOnly[selected]+'">Read the essay →</a>');else detail.insertAdjacentHTML('beforeend','<a href="#'+a.id+'">Open in Story →</a>');
   panel.scrollTop=0;
  }
- focusLayout=selected?(state?.focusLayout??true):false;
- fitMode=state?.fitMode||(selected?'related':'all');
+ fitMode=state?.fitMode||(selected?'selection':'all');
  light(selected);layout();
  if(state?.scale){
   fitMode=state.fitMode||'manual';scaleTo(state.scale);
@@ -1651,7 +1604,7 @@ function render(reset=true){
 function offset(){document.body.style.setProperty('--offset',(head.offsetHeight+12)+'px');document.documentElement.style.setProperty('--headerHeight',head.offsetHeight+'px')}
 offset();new ResizeObserver(offset).observe(head);
 function visit(hash){
- history.replaceState({top:scrollY,scale:zoom,x:pan.scrollLeft,y:pan.scrollTop,detail:panel.scrollTop,detailOpen:!panel.hidden,fitMode,focusLayout},'',location.href);
+ history.replaceState({top:scrollY,scale:zoom,x:pan.scrollLeft,y:pan.scrollTop,detail:panel.scrollTop,detailOpen:!panel.hidden,fitMode},'',location.href);
  history.pushState(null,'',hash);render()
 }
 document.addEventListener('click',e=>{
