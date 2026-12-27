@@ -1146,18 +1146,17 @@ function neighbourhood(k){
  }
  return {direct,secondary};
 }
-function fitBounds(bounds,minimumScale=0,anchor){
+function fitBounds(bounds){
  const w=Math.max(1,bounds.right-bounds.left),h=Math.max(1,bounds.bottom-bounds.top);
  const scale=Math.min(1.3,Math.max(1,pan.clientWidth-32)/w,Math.max(1,pan.clientHeight-32)/h);
- const readable=scale<minimumScale;
- scaleTo(Math.max(scale,minimumScale),readable&&anchor?anchor.x:(bounds.left+bounds.right)/2,readable&&anchor?anchor.y:(bounds.top+bounds.bottom)/2);
+ scaleTo(scale,(bounds.left+bounds.right)/2,(bounds.top+bounds.bottom)/2);
 }
 function fitCurrent(){
  if(fitMode==='all')fitBounds({left:0,top:0,right:wide,bottom:tall});
  else if((fitMode==='related'||fitMode==='selection')&&selected){
   const {direct,secondary}=neighbourhood(selected),keys=new Set([selected,...direct,...secondary]);
   const group=[...points.values()].filter(p=>keys.has(p.k));
-  fitBounds({left:Math.min(...group.map(p=>p.x-p.node.offsetWidth/2))-20,right:Math.max(...group.map(p=>p.x+p.node.offsetWidth/2))+20,top:Math.min(...group.map(p=>p.y-p.node.offsetHeight/2))-20,bottom:Math.max(...group.map(p=>p.y+p.node.offsetHeight/2))+20},fitMode==='selection'?1:0,points.get(selected));
+  fitBounds({left:Math.min(...group.map(p=>p.x-p.node.offsetWidth/2))-20,right:Math.max(...group.map(p=>p.x+p.node.offsetWidth/2))+20,top:Math.min(...group.map(p=>p.y-p.node.offsetHeight/2))-20,bottom:Math.max(...group.map(p=>p.y+p.node.offsetHeight/2))+20});
  }
 }
 function light(k){
@@ -1232,7 +1231,7 @@ function showConnections(k,state){
   if(selected==='wartime'){}else if(essayOnly[selected])detail.insertAdjacentHTML('beforeend','<a href="#themes/'+essayOnly[selected]+'">Read the essay →</a>');else detail.insertAdjacentHTML('beforeend','<a href="#'+a.id+'">Open in Story →</a>');
   panel.scrollTop=0;
  }
- fitMode=state?.fitMode||(selected?'selection':'all');
+ fitMode=state?.fitMode||(selected?'related':'all');
  light(selected);layout();
  if(state?.scale){
   fitMode=state.fitMode||'manual';scaleTo(state.scale);
