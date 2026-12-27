@@ -74,6 +74,7 @@ body {
 }
 #reading article .plates figure.media-frame figcaption,
 #reading article.side-art > .solo figure.media-frame figcaption,
+#reading #chapter-e1 figure.media-frame figcaption,
 #reading figure.media-frame figcaption,
 #themesView .thplates figure.media-frame figcaption,
 #themesView .thplates.panorama figure.media-frame figcaption,
@@ -146,6 +147,7 @@ body {
   #reading article > .plates figure + figure { margin-top: 2rem; }
   #reading article .plates figure.media-frame figcaption,
   #reading article.side-art > .solo figure.media-frame figcaption,
+  #reading #chapter-e1 figure.media-frame figcaption,
   #reading figure.media-frame figcaption,
   #themesView .thplates figure.media-frame figcaption,
   #themesView .thplates.panorama figure.media-frame figcaption { font-size: .8125rem; }
