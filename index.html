@@ -1249,6 +1249,7 @@ document.addEventListener('keydown',e=>{
 });
 new ResizeObserver(()=>{if(!net.hidden){layout();fitCurrent()}}).observe(pan);
 document.fonts.ready.then(()=>{if(!net.hidden){layout();fitCurrent()}});
+window.addEventListener('load',()=>requestAnimationFrame(()=>{if(!net.hidden)fitCurrent()}),{once:true});
 function switchView(route,code,reset){
  const summary=route==='summary'||route==='overview',graph=Object.hasOwn(mapNames,route),themed=route==='themes',alt=graph||summary||themed;
  themesView.hidden=!themed;
