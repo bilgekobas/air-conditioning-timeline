@@ -1,0 +1,58 @@
+/* Relationship distance is shown by box colour, line colour and text labels. */
+#networkView #plane .point {
+  background: #fff;
+  color: #181715;
+  border: 1px solid #222;
+  outline: none;
+  opacity: 1;
+  transition: opacity .16s ease, background-color .16s ease, border-color .16s ease;
+}
+#networkView #plane .point :is(time, small) { color: inherit; }
+#networkView #plane.tracing .point { opacity: .13; }
+#networkView #plane.tracing .point.secondary {
+  opacity: 1;
+  background: #dedede;
+  border-color: #909090;
+  color: #333;
+}
+#networkView #plane.tracing .point:is(.chosen, .lit) {
+  opacity: 1;
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  z-index: 3;
+}
+#networkView #plane .point.chosen { outline: 3px solid #181715; outline-offset: 3px; }
+#networkView #plane .point:hover { outline: 2px solid #181715; outline-offset: 3px; }
+#networkView #plane .point:focus-visible { outline: 4px solid #181715; outline-offset: 4px; }
+#networkView #plane svg path {
+  stroke: #777;
+  stroke-width: .8px;
+  vector-effect: non-scaling-stroke;
+  opacity: .3;
+}
+#networkView #plane.tracing path { opacity: .035; }
+#networkView #plane.tracing path.secondary { stroke: #888; stroke-width: 1px; opacity: .55; }
+#networkView #plane.tracing path.lit { stroke: var(--red); stroke-width: 1.6px; opacity: 1; }
+#networkView #pan { padding: 16px; }
+#networkView #plane { margin: 0 auto; }
+#networkView #netTools { flex-wrap: wrap; gap: .35rem .7rem; }
+#networkView #netTools #findEntry { flex: 1 1 15rem; width: auto; max-width: 32rem; }
+#networkView #netTools > button { width: auto; padding: 0 .45rem; font: inherit; }
+#networkView #netTools button:disabled { opacity: .4; cursor: default; }
+#networkView #netTools #mapReset { margin-left: 0; }
+#networkView #netNote { display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; padding-block: .6rem; }
+.mapKey { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.mapKey i { display: inline-block; width: .9rem; height: .7rem; border: 1px solid #222; }
+.mapKey .directKey { background: var(--red); border-color: var(--red); }
+.mapKey .secondaryKey { background: #dedede; border-color: #909090; }
+.mapKey .otherKey { opacity: .2; }
+#mapStatus { flex: 1 1 25rem; }
+@media (max-width: 640px) {
+  #networkView #netTools #findEntry { flex-basis: calc(100% - 9rem); }
+  #networkView #netTools #scale { margin-left: 0; }
+  #networkView #netNote { font-size: .73rem; gap: .3rem .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #networkView #plane .point { transition: none; }
+}
