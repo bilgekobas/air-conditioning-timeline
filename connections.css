@@ -34,7 +34,7 @@
 #networkView #plane.tracing path { opacity: .035; }
 #networkView #plane.tracing path.secondary { stroke: #888; stroke-width: 1px; opacity: .55; }
 #networkView #plane.tracing path.lit { stroke: var(--red); stroke-width: 1.6px; opacity: 1; }
-#networkView #pan { padding: 16px; }
+#networkView #pan { padding: 16px; overflow-anchor: none; }
 #networkView #plane { margin: 0 auto; }
 #networkView #netTools { flex-wrap: wrap; gap: .35rem .7rem; }
 #networkView #netTools #findEntry { flex: 1 1 15rem; width: auto; max-width: 32rem; }

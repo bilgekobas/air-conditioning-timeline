@@ -502,7 +502,7 @@ figure.cgFig{--lab:11em;--val:4em;max-width:780px;width:80%;margin:2.6rem auto 4
 }
 
 </style><link rel="stylesheet" href="design.css?v=20261227b">
-<link rel="stylesheet" href="connections.css?v=20261227-scattered">
+<link rel="stylesheet" href="connections.css?v=20261227-scattered2">
 <body><header><strong>A history of air conditioning</strong><a href="#sources">About &amp; Sources</a></header>
 <style>
 #bibliography ol{list-style:none;padding-inline-start:0;margin:1.75rem 0 0}
@@ -1109,6 +1109,8 @@ function makeNodes(){
 }
 function layout(){
  if(net.hidden||!mapMode)return;
+ const previousZoom=plane.style.zoom;
+ plane.style.zoom=1;
  const placed=[];
  for(const p of [...points.values()].sort((a,b)=>a.pos[1]-b.pos[1])){
   p.x=p.pos[0]*1.72;
@@ -1122,6 +1124,7 @@ function layout(){
  tall=Math.ceil(Math.max(...placed.map(p=>p.bottom+24)));
  plane.style.width=wide+'px';plane.style.height=tall+'px';
  for(const {from:a,to:b,path} of edges)path.setAttribute('d','M'+a.x+' '+a.y+' L'+b.x+' '+b.y);
+ plane.style.zoom=previousZoom;
 }
 function viewCentre(){
  const p=pan.getBoundingClientRect(),r=plane.getBoundingClientRect();
