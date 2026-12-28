@@ -1077,7 +1077,7 @@ const notes={"chiller": "A hotel documented the cost of replacing a chiller. Los
 net.innerHTML=`<h1 class="visuallyHidden">Connections</h1><div id="netTools">
 <select id="findEntry" aria-label="Find an entry"></select>
 <div id="scale"><button aria-label="Zoom out">−</button><button aria-label="Fit whole map">Fit all</button><button aria-label="Zoom in">+</button></div>
-<button id="fitConnections" disabled>Fit connections</button>
+<button id="fitConnections" disabled>Fit direct</button>
 <button id="mapDetails" disabled aria-controls="expand" aria-expanded="false">Read entry</button>
 <button id="mapReset">Reset</button></div>
 <div id="field"><div id="pan" tabindex="0" role="region">
@@ -1158,7 +1158,7 @@ function fitBounds(bounds){
 function fitCurrent(){
  if(fitMode==='all')fitBounds({left:0,top:0,right:wide,bottom:tall});
  else if((fitMode==='related'||fitMode==='selection')&&selected){
-  const {direct,secondary}=neighbourhood(selected),keys=new Set([selected,...direct,...secondary]);
+  const {direct}=neighbourhood(selected),keys=new Set([selected,...direct]);
   const group=[...points.values()].filter(p=>keys.has(p.k));
   fitBounds({left:Math.min(...group.map(p=>p.x-p.node.offsetWidth/2))-20,right:Math.max(...group.map(p=>p.x+p.node.offsetWidth/2))+20,top:Math.min(...group.map(p=>p.y-p.node.offsetHeight/2))-20,bottom:Math.max(...group.map(p=>p.y+p.node.offsetHeight/2))+20});
  }
